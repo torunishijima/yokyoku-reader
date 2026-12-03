@@ -572,5 +572,69 @@
   "candidates": {
    "きんさつ": 9
   }
+ },
+ "草薙": {
+  "yomi": "くさなぎ",
+  "count": 5,
+  "total": 5,
+  "candidates": {
+   "くさなぎ": 5
+  }
+ },
+ "國栖": {
+  "yomi": "くず",
+  "count": 18,
+  "total": 18,
+  "candidates": {
+   "くず": 18
+  }
+ },
+ "楠露": {
+  "yomi": "くすのつゆ",
+  "count": 10,
+  "total": 10,
+  "candidates": {
+   "くすのつゆ": 10
+  }
+ },
+ "九世戶": {
+  "yomi": "くせのと",
+  "count": 6,
+  "total": 6,
+  "candidates": {
+   "くせのと": 6
+  }
+ },
+ "熊坂": {
+  "yomi": "くまさか",
+  "count": 25,
+  "total": 25,
+  "candidates": {
+   "くまさか": 25
+  }
+ },
+ "鞍馬天狗": {
+  "yomi": "くらまてんぐ",
+  "count": 31,
+  "total": 31,
+  "candidates": {
+   "くらまてんぐ": 31
+  }
+ },
+ "車僧": {
+  "yomi": "くるまぞう",
+  "count": 15,
+  "total": 15,
+  "candidates": {
+   "くるまぞう": 15
+  }
+ },
+ "吳服": {
+  "yomi": "くれは",
+  "count": 6,
+  "total": 6,
+  "candidates": {
+   "くれは": 6
+  }
  }
 }
