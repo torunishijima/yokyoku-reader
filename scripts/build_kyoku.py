@@ -211,7 +211,7 @@ def find_bounds(pid, pages, log, extra=()):
     for page in pages:
         for l in raw_lines(pid, page):
             m = re.match(r'^＊?【([^】]{0,3})】', l['t'])
-            if m and m[1] not in ('能柄', '人物', '所', '時', '作者', '異稱', '梗槪', '梗概', '出典', '槪評', '概評', '物着', '序') \
+            if m and unicodedata.normalize('NFC', m[1]) not in ('能柄', '人物', '所', '時', '作者', '異稱', '梗槪', '梗概', '出典', '槪評', '概評', '物着', '序') \
                     and not re.match(r'^[^「『。、\s]{1,6}[「『]', l['t'][m.end():]):   # 〔考異〕の「【四】ワキ「…」は段の印ではない
                 marks.append(dict(l, page=page, inner=m[1], v=mark_value(m[1])))
     order = lambda m: (m['page'], -m['x'])
