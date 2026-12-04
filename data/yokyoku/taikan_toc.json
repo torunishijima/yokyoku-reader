@@ -645,7 +645,8 @@
   "frame": 78,
   "frame_end": 84,
   "hangyo_file": "yo097.txt",
-  "hangyo_title": "祇王"
+  "hangyo_title": "祇王",
+  "yomi": "ぎおう"
  },
  {
   "title": "金札",
@@ -655,7 +656,8 @@
   "frame": 84,
   "frame_end": 89,
   "hangyo_file": "yo035.txt",
-  "hangyo_title": "金札"
+  "hangyo_title": "金札",
+  "yomi": "きんさつ"
  },
  {
   "title": "草薙",
@@ -665,7 +667,8 @@
   "frame": 89,
   "frame_end": 95,
   "hangyo_file": "yo199.txt",
-  "hangyo_title": "草薙"
+  "hangyo_title": "草薙",
+  "yomi": "くさなぎ"
  },
  {
   "title": "國栖",
@@ -675,7 +678,8 @@
   "frame": 95,
   "frame_end": 104,
   "hangyo_file": "yo226.txt",
-  "hangyo_title": "国栖"
+  "hangyo_title": "国栖",
+  "yomi": "くず"
  },
  {
   "title": "楠露",
@@ -685,7 +689,8 @@
   "frame": 104,
   "frame_end": 109,
   "hangyo_file": "yo165.txt",
-  "hangyo_title": "楠露"
+  "hangyo_title": "楠露",
+  "yomi": "くすのつゆ"
  },
  {
   "title": "九世戶",
@@ -695,7 +700,8 @@
   "frame": 109,
   "frame_end": 115,
   "hangyo_file": "yo032.txt",
-  "hangyo_title": "久世戸"
+  "hangyo_title": "久世戸",
+  "yomi": "くせのと"
  },
  {
   "title": "熊坂",
@@ -705,7 +711,8 @@
   "frame": 115,
   "frame_end": 123,
   "hangyo_file": "yo206.txt",
-  "hangyo_title": "熊坂"
+  "hangyo_title": "熊坂",
+  "yomi": "くまさか"
  },
  {
   "title": "鞍馬天狗",
@@ -715,7 +722,8 @@
   "frame": 123,
   "frame_end": 131,
   "hangyo_file": "yo213.txt",
-  "hangyo_title": "鞍馬天狗"
+  "hangyo_title": "鞍馬天狗",
+  "yomi": "くらまてんぐ"
  },
  {
   "title": "車僧",
@@ -725,7 +733,8 @@
   "frame": 131,
   "frame_end": 137,
   "hangyo_file": "yo215.txt",
-  "hangyo_title": "車僧"
+  "hangyo_title": "車僧",
+  "yomi": "くるまぞう"
  },
  {
   "title": "吳服",
@@ -735,7 +744,8 @@
   "frame": 137,
   "frame_end": 144,
   "hangyo_file": "yo039.txt",
-  "hangyo_title": "呉服"
+  "hangyo_title": "呉服",
+  "yomi": "くれは"
  },
  {
   "title": "皇帝",
