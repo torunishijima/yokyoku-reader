@@ -25,7 +25,7 @@ for x in toc:
 KANSUJI = '一二三四五六七八九十'
 def dan_no(s):
     """'三' → 3, '十一' → 11。読めなければ None"""
-    if len(s) == 1 and s in KANSUJI: return KANSUJI.index(s) + 1   # 空の印【】や【二三】を番号と読まない
+    if len(s) == 1 and s in KANSUJI: return KANSUJI.index(s) + 1   # 空の【】を【一】と数えない（源氏供養 p1031）
     m = re.fullmatch(r'十([一二三四五六七八九])', s)
     return 10 + KANSUJI.index(m[1]) + 1 if m else None
 def kansuji(n):
@@ -39,7 +39,7 @@ ROLES = ['後ジテ', '前ジテ', '後シテ', '前シテ', 'シテツレ', '�
          '地', '狂言', 'アイ', '同', '二人', '三人', '立衆', '女', '男',
          '強力', '强力', '太刀持', '太刀', 'オモ', 'アド', 'アト', '千歳', '翁', '三番叟', '三番',
          'ワキヅレ一同', '獨武者', '後ヅレ', '龍神', '神主', '參詣人', '巫子', '女御', 'ツレ一同',
-         '一同', '義仲', '池田', '從兵', '舞陽', '大臣', '夫人', '後子方',
+         '一同', '義仲', '池田', '從兵', '舞陽', '大臣', '夫人', '後子方', '貴妃', '鬼神', '後ワキ', '母', '十郎', '五郎', '師長',
          '法皇', '内侍', '局', '面箱']
 SHODAN = ['次第', '名ノリ', '名宣', '道行', '一聲', '一セイ', '二句', 'サシ', '下歌', '上歌', 'クリ', 'クセ', 'ロンギ', '待謠', '詞',
           '歌', 'ワカ', 'ノリ地', 'キリ', '掛合', '中ノリ', '大ノリ', '問答', '上', '下', 'カカル', '一']
@@ -230,7 +230,8 @@ def find_bounds(pid, pages, log, extra=()):
             near = (pg == m['page'] and abs(x - m['x']) < 0.08) or \
                    (m['page'] == pg + 1 and x < 0.3 and m['x'] > 0.7)   # 頁の境目をまたいだ
             same_num = isinstance(m['v'], int) and m['v'] in c['vals']
-            if near and same_v or pg == m['page'] and (abs(x - m['x']) < 0.04 or same_num):   # 同じ頁で同じ番号なら位置が離れていても一つ
+            if near and same_v or pg == m['page'] and (abs(x - m['x']) < 0.04 or same_num) \
+                    or m['page'] == pg + 1 and same_num:   # 同じ頁で同じ番号なら位置が離れていても一つ。次の頁の同じ番号も（源氏供養【七】は本文 p1039 の終わり・通釈 p1040 の中ほど）
                 c['at'][m['band']] = (m['page'], m['x']); c['votes'].append(m['inner']); c['vals'].append(m['v']); continue
         cs.append(dict(at={m['band']: (m['page'], m['x'])}, votes=[m['inner']], vals=[m['v']]))
     for c in cs:   # 頭注の印は、位置が本文・通釈とそろうときだけ数に入れる
@@ -603,7 +604,9 @@ def build(title):
             ai['pages'] = [ai['start'][0], nxt[0] if nxt else last_page]
             if not ai['items']:
                 # 中入の後に散文（間狂言の組み方）が一行もなければ、間狂言のない中入（藍染川の入水など）
-                if any(l['band'] == 'prose' for pg in range(ai['pages'][0], ai['pages'][1] + 1) for l in raw_lines(x['pid'], pg)):
+                # 散文は中入から次の段の印までの範囲だけで見る（小督は【三】の印の後に狂言の詞がある）
+                inside = lambda pg, l: (pg > ai['start'][0] or l['x'] < ai['start'][1]) and (not nxt or pg < nxt[0] or l['x'] > nxt[1])
+                if any(l['band'] == 'prose' and inside(pg, l) for pg in range(ai['pages'][0], ai['pages'][1] + 1) for l in raw_lines(x['pid'], pg)):
                     warn.append(f"【{d['label']}】の間狂言を取り出せなかった")
                 else:
                     hon.pop(); log.append(dict(page=ai['start'][0], kind='間狂言', ocr='中入の後に散文なし', fixed='間狂言の欄を出さない'))
