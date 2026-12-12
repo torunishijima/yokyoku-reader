@@ -75,7 +75,7 @@ def kind(d, b_text, b1, b2):
         if n > 60: return 'block'
         if n >= 3 and (b.startswith('と') or re.search(r'(向き|立ち|出で|離れ|見上げ|形|下に居|座|幕|扇|拍子|裝束|装束|囃子|作物|後見|中入|狂言)', b)):
             return 'stage'
-    if KANJI.sub('', '') == '' and a and b and re.sub(r'[^㐀-鿿]', '', a) == re.sub(r'[^㐀-鿿]', '', b) \
+    if a and b and re.sub(r'[^㐀-鿿]', '', a) == re.sub(r'[^㐀-鿿]', '', b) \
             and re.sub(r'[^㐀-鿿]', '', a):
         return 'okuri'
     if not KANJI.search(a + b) and len(a + b) <= 2: return 'okuri'

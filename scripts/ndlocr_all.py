@@ -17,7 +17,7 @@ BATCH = 20
 for pid in pids:
     first, last = vols[pid]
     out = ROOT / 'work/ndlocr' / pid; out.mkdir(parents=True, exist_ok=True)
-    frames = [f for f in range(first, last + 1) if not (out / f'f{f:04d}R.json').exists()]
+    frames = [f for f in range(first, last + 1) if not all((out / f'f{f:04d}{s}.json').exists() for s in 'LR')]
     print(f'{pid}: frames {first}-{last}, todo {len(frames)}', flush=True)
     for i in range(0, len(frames), BATCH):
         tmp = ROOT / 'work/tmp' / pid; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
