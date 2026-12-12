@@ -50,11 +50,11 @@ function roleKey(role) {
   if (role.includes("・")) return "同吟";
   if (/ワキ[ヅツ]レ/.test(role)) return "ワキツレ";
   if (/ワキ/.test(role)) return "ワキ";
-  if (/シテツレ|ツレ|トモ/.test(role)) return "ツレ";
+  if (/[ツヅ]レ|トモ/.test(role)) return "ツレ";   // シテヅレ・後ヅレも
   if (/[シジ]テ/.test(role)) return "シテ";
   if (role === "地") return "地";
-  if (/^子/.test(role)) return "子方";
-  if (/狂言|アイ/.test(role)) return "アイ";
+  if (/^[前後]?子/.test(role)) return "子方";
+  if (/狂言|アイ|オモ|アド|アト|[強强]力|太刀/.test(role)) return "アイ";   // scripts/role_check.py と同じ区分
   return "その他";
 }
 
@@ -249,7 +249,7 @@ async function route() {
     else if (location.hash === "#/about") await renderAbout();
     else { document.title = "謡曲リーダー"; await renderList(); }
   } catch (e) {
-    app.innerHTML = `<p class="notice">${esc(e.message)}<br>ファイルを直接開いた場合は読み込めません。README の手順でローカルサーバーを起動してください。</p>`;
+    app.innerHTML = `<p class="notice">${esc(e.message)}${location.protocol === "file:" ? "<br>ファイルを直接開いた場合は読み込めません。README の手順でローカルサーバーを起動してください。" : ""}</p>`;
   }
 }
 window.addEventListener("hashchange", route);

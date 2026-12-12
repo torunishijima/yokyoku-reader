@@ -97,6 +97,16 @@ def check(d):
                     flags.append((name, m[0].strip()[:30], f'読み取りの崩れ（半角の記号・数字が続く。【{dan["label"]}】p{dan["page"]}〜）'))
             # 役名が前の発言に混ざっている: ト書きの閉じ括弧・句点の直後に役名（鉤括弧の読み落とし。隅田川 p1532）
             if band == 'honbun':
+                # 詞章がト書きに入っている: 発言が空、ト書きに「候」・崩れた役名・閉じのない鉤括弧（安宅 p92・一角仙人【四】・大原御幸【十】）
+                for it in dan[band]:
+                    t = it.get('text', '')
+                    where = f'【{dan["label"]}】p{it.get("page", dan["page"])}'
+                    if it['type'] == 'u' and not t.strip():
+                        flags.append(('本文', (it.get('role', '') + it.get('shodan', '')) or '（役名なし）', f'発言が空（詞章が次のト書きに入っている疑い。{where}）'))
+                    if it['type'] == 'note':
+                        outside = re.sub(r'[「『][^」』]*[」』]', '', t)   # 「…」と、の形で引いた謡の句は除く
+                        if '候' in outside or re.match(r'[ッヮ][キレ]|ンテ|シァ', t) or re.match(r'["〃]|[^「『。、\s]{0,6}[「『][^」』]*$', t):
+                            flags.append(('本文', t[:30], f'ト書きの中に詞章がある疑い（{where}〜）'))
                 for it in (x for x in dan[band] if x['type'] == 'u'):
                     t = it.get('text', '')
                     for m in re.finditer(r'[)）。](?:(?:シテ|ワキ|ツレ|ワキヅレ|子方|狂言)(?![「『ノ])|地(?=上歌|下歌|クセ|クリ|サシ|ロンギ|次第|一セイ|キリ|ノリ地)(?:上歌|下歌|クセ|クリ|サシ|ロンギ|次第|一セイ|キリ|ノリ地)(?![「『]))(.{0,6})', t):
