@@ -755,7 +755,8 @@
   "frame": 144,
   "frame_end": 149,
   "hangyo_file": "yo241.txt",
-  "hangyo_title": "皇帝"
+  "hangyo_title": "皇帝",
+  "yomi": "こうてい"
  },
  {
   "title": "花月",
@@ -765,7 +766,8 @@
   "frame": 149,
   "frame_end": 155,
   "hangyo_file": "yo177.txt",
-  "hangyo_title": "花月"
+  "hangyo_title": "花月",
+  "yomi": "かげつ"
  },
  {
   "title": "現在七面",
@@ -775,7 +777,8 @@
   "frame": 155,
   "frame_end": 162,
   "hangyo_file": "yo201.txt",
-  "hangyo_title": "現在七面"
+  "hangyo_title": "現在七面",
+  "yomi": "げんざいしちめん"
  },
  {
   "title": "源氏供養",
@@ -785,7 +788,8 @@
   "frame": 162,
   "frame_end": 171,
   "hangyo_file": "yo101.txt",
-  "hangyo_title": "源氏供養"
+  "hangyo_title": "源氏供養",
+  "yomi": "げんじくよう"
  },
  {
   "title": "絃上",
@@ -795,7 +799,8 @@
   "frame": 171,
   "frame_end": 180,
   "hangyo_file": "yo245.txt",
-  "hangyo_title": "絃上"
+  "hangyo_title": "絃上",
+  "yomi": "げんじょう"
  },
  {
   "title": "源太夫",
@@ -805,7 +810,8 @@
   "frame": 180,
   "frame_end": 187,
   "hangyo_file": "yo019.txt",
-  "hangyo_title": "源太夫"
+  "hangyo_title": "源太夫",
+  "yomi": "げんだゆう"
  },
  {
   "title": "元服曾我",
@@ -815,7 +821,8 @@
   "frame": 187,
   "frame_end": 197,
   "hangyo_file": "yo172.txt",
-  "hangyo_title": "元服曽我"
+  "hangyo_title": "元服曽我",
+  "yomi": "げんぷくそが"
  },
  {
   "title": "小督",
@@ -825,7 +832,8 @@
   "frame": 197,
   "frame_end": 205,
   "hangyo_file": "yo161.txt",
-  "hangyo_title": "小督"
+  "hangyo_title": "小督",
+  "yomi": "こごう"
  },
  {
   "title": "小鍛冶",
@@ -835,7 +843,8 @@
   "frame": 205,
   "frame_end": 212,
   "hangyo_file": "yo222.txt",
-  "hangyo_title": "小鍛冶"
+  "hangyo_title": "小鍛冶",
+  "yomi": "こかじ"
  },
  {
   "title": "小袖曾我",
@@ -845,7 +854,8 @@
   "frame": 212,
   "frame_end": 220,
   "hangyo_file": "yo173.txt",
-  "hangyo_title": "小袖曽我"
+  "hangyo_title": "小袖曽我",
+  "yomi": "こそでそが"
  },
  {
   "title": "胡蝶",
