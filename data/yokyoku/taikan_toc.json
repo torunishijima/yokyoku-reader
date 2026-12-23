@@ -865,7 +865,8 @@
   "frame": 220,
   "frame_end": 226,
   "hangyo_file": "yo099.txt",
-  "hangyo_title": "胡蝶"
+  "hangyo_title": "胡蝶",
+  "yomi": "こちょう"
  },
  {
   "title": "戀重荷",
@@ -875,7 +876,8 @@
   "frame": 226,
   "frame_end": 233,
   "hangyo_file": "yo146.txt",
-  "hangyo_title": "恋重荷"
+  "hangyo_title": "恋重荷",
+  "yomi": "こいのおもに"
  },
  {
   "title": "西行櫻",
@@ -885,7 +887,8 @@
   "frame": 233,
   "frame_end": 240,
   "hangyo_file": "yo086.txt",
-  "hangyo_title": "西行桜"
+  "hangyo_title": "西行桜",
+  "yomi": "さいぎょうざくら"
  },
  {
   "title": "草子洗小町",
@@ -895,7 +898,8 @@
   "frame": 240,
   "frame_end": 250,
   "hangyo_file": "yo095.txt",
-  "hangyo_title": "草子洗小町"
+  "hangyo_title": "草子洗小町",
+  "yomi": "そうしあらいごまち"
  },
  {
   "title": "逆矛",
@@ -905,7 +909,8 @@
   "frame": 250,
   "frame_end": 257,
   "hangyo_file": "yo031.txt",
-  "hangyo_title": "逆鉾"
+  "hangyo_title": "逆鉾",
+  "yomi": "さかほこ"
  },
  {
   "title": "鷺",
@@ -915,7 +920,8 @@
   "frame": 257,
   "frame_end": 261,
   "hangyo_file": "yo100.txt",
-  "hangyo_title": "鷺"
+  "hangyo_title": "鷺",
+  "yomi": "さぎ"
  },
  {
   "title": "櫻川",
@@ -925,7 +931,8 @@
   "frame": 261,
   "frame_end": 271,
   "hangyo_file": "yo108.txt",
-  "hangyo_title": "桜川"
+  "hangyo_title": "桜川",
+  "yomi": "さくらがわ"
  },
  {
   "title": "實盛",
@@ -935,7 +942,8 @@
   "frame": 271,
   "frame_end": 282,
   "hangyo_file": "yo054.txt",
-  "hangyo_title": "実盛"
+  "hangyo_title": "実盛",
+  "yomi": "さねもり"
  },
  {
   "title": "佐保山",
@@ -945,7 +953,8 @@
   "frame": 282,
   "frame_end": 290,
   "hangyo_file": "yo009.txt",
-  "hangyo_title": "佐保山"
+  "hangyo_title": "佐保山",
+  "yomi": "さほやま"
  },
  {
   "title": "三笑",
@@ -955,7 +964,8 @@
   "frame": 290,
   "frame_end": 295,
   "hangyo_file": "yo181.txt",
-  "hangyo_title": "三笑"
+  "hangyo_title": "三笑",
+  "yomi": "さんしょう"
  },
  {
   "title": "志賀",
