@@ -40,7 +40,7 @@ ROLES = ['後ジテ', '前ジテ', '後シテ', '前シテ', 'シテツレ', '�
          '強力', '强力', '太刀持', '太刀', 'オモ', 'アド', 'アト', '千歳', '翁', '三番叟', '三番',
          'ワキヅレ一同', '獨武者', '後ヅレ', '龍神', '神主', '參詣人', '巫子', '女御', 'ツレ一同',
          '一同', '義仲', '池田', '從兵', '舞陽', '大臣', '夫人', '後子方', '貴妃', '鬼神', '後ワキ', '母', '十郎', '五郎', '師長',
-         '法皇', '内侍', '局', '面箱']
+         '法皇', '内侍', '局', '面箱', '貫之', '里人', '淵明', '修靜', '二のツレ']
 SHODAN = ['次第', '名ノリ', '名宣', '道行', '一聲', '一セイ', '二句', 'サシ', '下歌', '上歌', 'クリ', 'クセ', 'ロンギ', '待謠', '詞',
           '歌', 'ワカ', 'ノリ地', 'キリ', '掛合', '中ノリ', '大ノリ', '問答', '上', '下', 'カカル', '一']
 # OCR のよくある読み誤り。ここで直した役名も、役名の照合（role_check.py）で半魚文庫と食い違えば画像で確かめる
@@ -130,6 +130,12 @@ def differ_role(a, b):
     if not (ma and mb and ma[1] and mb[1]): return False
     return ROLE_MISREAD.get(ma[1], ma[1]) != ROLE_MISREAD.get(mb[1], mb[1])
 
+def apart(a, b):
+    """2 行が別々に印刷された行か（似た短い掛け合い。櫻川 p1235「波だか……」「花だか……」）。
+    同じ行の読み直しは同じ位置に出るか、片方が読み崩れ（〔?〕）になる。崩れのない 2 行が 1 行分ほど離れていれば別の行"""
+    if '〔?〕' in a['t'] or '〔?〕' in b['t']: return False
+    return abs(a['box'][2] - b['box'][2]) >= 0.6 * (b['box'][2] - b['box'][0])
+
 def dedupe(pages, log):
     """見開きの継ぎ目（右頁の終わりと左頁の始め）で二重に出た行と、続けて同じ行が出たものを除く"""
     for i, p in enumerate(pages):
@@ -145,7 +151,7 @@ def dedupe(pages, log):
         keep = []
         for l in p['lines']:
             if keep and clean(keep[-1]['t']) and similar(keep[-1]['t'], l['t']) and len(clean(l['t'])) >= 6 \
-                    and not differ_role(keep[-1]['t'], l['t']):   # 役が違えば同じ句のくり返し（ツレ『…／地『…。通小町 p765）
+                    and not differ_role(keep[-1]['t'], l['t']) and not apart(keep[-1], l):   # 役が違えば同じ句のくり返し（ツレ『…／地『…。通小町 p765）
                 # 続けて同じ行: 訂正済みのほう（＊なし・〔?〕なしのほう）を残す
                 log.append(dict(page=p['page'], kind='重複', ocr=l['t'])); continue
             keep.append(l)
@@ -222,8 +228,10 @@ def find_bounds(pid, pages, log, extra=()):
         if c and m['band'] in c['at'] and c['at'][m['band']] [0] == m['page'] and abs(c['at'][m['band']][1] - m['x']) < 0.01:
             continue   # 同じ印を二重に読んだもの
         if c and m['band'] in c['at'] and c['at'][m['band']][0] + 1 == m['page'] and m['page'] % 2 and \
-                c['at'][m['band']][1] < 0.06 and m['x'] > 0.9 and (m['v'] is None or m['v'] in c['vals'] or None in c['vals']):
-            c['at'][m['band']] = (m['page'], m['x']); continue   # 見開きの継ぎ目の印を、重ねて切った左右の頁の両方から読んだもの（蟻通【五】）
+                c['at'][m['band']][1] < 0.07 and m['x'] > 0.9 and (m['v'] is None or m['v'] in c['vals'] or None in c['vals']):
+            # 見開きの継ぎ目の印を、重ねて切った左右の頁の両方から読んだもの（蟻通【五】）。
+            # 位置は右頁のままにする（左頁に移すと、右頁の印の後ろの行が前の段に入る。小袖曾我 p1134）
+            continue
         if c and m['band'] not in c['at']:
             pg, x = next(iter(c['at'].values()))
             same_v = m['v'] is None or any(v is None or v == m['v'] for v in c['vals'])
@@ -269,26 +277,29 @@ def find_bounds(pid, pages, log, extra=()):
     return bounds
 
 def split_dan(pages, bounds, band, log):
-    """行を段に振り分ける: [{no, label, page, ai, lines:[(page, line)]}]。最初の印より前の行は捨てる（記録する）"""
+    """行を段に振り分ける: [{no, label, page, ai, lines:[(page, line)]}] と、通釈の【序】の印の後ろの行 [(page, line)]。
+    最初の印より前の行は、通釈の【序】の後ろのものを除いて捨てる（記録する）"""
     dans = [dict(no=b['no'], label='間' if b['ai'] else kansuji(b['no']), page=b['page'], ai=b['ai'], lines=[]) for b in bounds]
     def bpos(b):
         return b['at'].get(band) or b['at'].get('honbun') or b['at'].get('tsushaku')
-    dropped = []
+    dropped, jo, in_jo = [], [], False
     for p in pages:
         for l in p['lines']:
             if l.get('kind') == 'junk': continue
             i = sum(1 for b in bounds if bpos(b)[0] < p['page'] or (bpos(b)[0] == p['page'] and l['x'] <= bpos(b)[1] + 0.004)) - 1
             m = DAN_LINE.match(l['t']) if l.get('kind') in (None, 'dan', 'note', 'text') else None
             if m:
+                if i < 0 and band == 'tsushaku' and m[1] == '序': in_jo = True
                 rest = clean(m[3] or '')
                 if not rest: continue
                 lm = LABEL.match(rest)
                 l = dict(l, t=rest, kind=('text' if lm and (lm[1] or lm[2]) else 'note') if band == 'honbun' else None)
+            if i < 0 and in_jo: jo.append((p['page'], l)); continue
             if i < 0: dropped.append((p['page'], l['t'])); continue
             dans[i]['lines'].append((p['page'], l))
     for pg, t in dropped:
         log.append(dict(page=pg, kind=f'段の前（{band}）', ocr=t))
-    return dans
+    return dans, jo
 
 # ---------- 本文 ----------
 def roles_of(s, log, page):
@@ -579,7 +590,8 @@ def build(title):
              for band, pages in (('honbun', hb), ('tsushaku', ts)) for p in pages for l in p['lines']
              if l.get('fixed') and (m := re.match(r'^＊?【([^】]{1,3})】', l['t']))]
     bounds = find_bounds(x['pid'], [p['page'] for p in hb], log, extra)
-    hd = split_dan(hb, bounds, 'honbun', log); td = split_dan(ts, bounds, 'tsushaku', log)
+    hd, _ = split_dan(hb, bounds, 'honbun', log)   # 本文の【序】は間狂言と同じ組み方なので、下で OCR の生の行から組む
+    td, jo_ts = split_dan(ts, bounds, 'tsushaku', log)
     warn = []
     nos = [b['no'] for b in bounds if not b['ai']]
     if nos != list(range(1, len(nos) + 1)): warn.append(f'段の番号が飛んでいる: {nos}')
@@ -623,6 +635,7 @@ def build(title):
         end = hpos(bounds[0])
         items = extract_ai(x['pid'], (jo[0], jo[1] + 0.004), end, last_page, log, fixes)
         if items: dan[0]['honbun'].insert(0, dict(type='ai', label='序', start=list(jo), pages=[jo[0], end[0]], items=items))
+    if jo_ts and dan: dan[0]['tsushaku'][:0] = parse_tsushaku(jo_ts)   # 通釈の【序】（實盛 p1246）は【一】の通釈の前に置く
     apply_item_patches(title, dan, log, warn)
     for d in dan:   # 段の本文と通釈の分量が極端に違うときは、段の区切りがずれている疑い
         h = sum(len(it.get('text', '')) for it in d['honbun'] if it['type'] == 'u')
