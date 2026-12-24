@@ -975,7 +975,8 @@
   "frame": 295,
   "frame_end": 302,
   "hangyo_file": "yo004.txt",
-  "hangyo_title": "志賀"
+  "hangyo_title": "志賀",
+  "yomi": "しが"
  },
  {
   "title": "七騎落",
@@ -985,7 +986,8 @@
   "frame": 302,
   "frame_end": 312,
   "hangyo_file": "yo169.txt",
-  "hangyo_title": "七騎落"
+  "hangyo_title": "七騎落",
+  "yomi": "しちきおち"
  },
  {
   "title": "自然居士",
@@ -995,7 +997,8 @@
   "frame": 312,
   "frame_end": 323,
   "hangyo_file": "yo175.txt",
-  "hangyo_title": "自然居士"
+  "hangyo_title": "自然居士",
+  "yomi": "じねんこじ"
  },
  {
   "title": "猩々",
@@ -1005,7 +1008,8 @@
   "frame": 323,
   "frame_end": 327,
   "hangyo_file": "yo252.txt",
-  "hangyo_title": "猩々"
+  "hangyo_title": "猩々",
+  "yomi": "しょうじょう"
  },
  {
   "title": "正尊",
@@ -1015,7 +1019,8 @@
   "frame": 327,
   "frame_end": 336,
   "hangyo_file": "yo198.txt",
-  "hangyo_title": "正尊"
+  "hangyo_title": "正尊",
+  "yomi": "しょうぞん"
  },
  {
   "title": "石橋",
@@ -1025,7 +1030,8 @@
   "frame": 336,
   "frame_end": 341,
   "hangyo_file": "yo250.txt",
-  "hangyo_title": "石橋"
+  "hangyo_title": "石橋",
+  "yomi": "しゃっきょう"
  },
  {
   "title": "舍利",
@@ -1035,7 +1041,8 @@
   "frame": 341,
   "frame_end": 348,
   "hangyo_file": "yo220.txt",
-  "hangyo_title": "舎利"
+  "hangyo_title": "舎利",
+  "yomi": "しゃり"
  },
  {
   "title": "春榮",
@@ -1045,7 +1052,8 @@
   "frame": 348,
   "frame_end": 366,
   "hangyo_file": "yo162.txt",
-  "hangyo_title": "春栄"
+  "hangyo_title": "春栄",
+  "yomi": "しゅんえい"
  },
  {
   "title": "俊寛",
@@ -1055,7 +1063,8 @@
   "frame": 14,
   "frame_end": 22,
   "hangyo_file": "yo154.txt",
-  "hangyo_title": "俊寛(喜多流にては鬼界島といふ)"
+  "hangyo_title": "俊寛(喜多流にては鬼界島といふ)",
+  "yomi": "しゅんかん"
  },
  {
   "title": "俊成忠度",
@@ -1065,7 +1074,8 @@
   "frame": 22,
   "frame_end": 28,
   "hangyo_file": "yo048.txt",
-  "hangyo_title": "俊成忠度"
+  "hangyo_title": "俊成忠度",
+  "yomi": "しゅんぜいただのり"
  },
  {
   "title": "鐘馗",
