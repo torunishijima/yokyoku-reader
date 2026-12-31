@@ -1085,7 +1085,8 @@
   "frame": 28,
   "frame_end": 34,
   "hangyo_file": "yo205.txt",
-  "hangyo_title": "鍾馗"
+  "hangyo_title": "鍾馗",
+  "yomi": "しょうき"
  },
  {
   "title": "白髭",
@@ -1095,7 +1096,8 @@
   "frame": 34,
   "frame_end": 42,
   "hangyo_file": "yo017.txt",
-  "hangyo_title": "白髭"
+  "hangyo_title": "白髭",
+  "yomi": "しらひげ"
  },
  {
   "title": "代主",
@@ -1105,7 +1107,8 @@
   "frame": 42,
   "frame_end": 49,
   "hangyo_file": "yo007.txt",
-  "hangyo_title": "代主"
+  "hangyo_title": "代主",
+  "yomi": "しろぬし"
  },
  {
   "title": "須磨源氏",
@@ -1115,7 +1118,8 @@
   "frame": 49,
   "frame_end": 56,
   "hangyo_file": "yo244.txt",
-  "hangyo_title": "須磨源氏"
+  "hangyo_title": "須磨源氏",
+  "yomi": "すまげんじ"
  },
  {
   "title": "墨染櫻",
@@ -1125,7 +1129,8 @@
   "frame": 56,
   "frame_end": 62,
   "hangyo_file": "yo067.txt",
-  "hangyo_title": "墨染桜"
+  "hangyo_title": "墨染桜",
+  "yomi": "すみぞめざくら"
  },
  {
   "title": "隅田川",
@@ -1146,7 +1151,8 @@
   "frame": 72,
   "frame_end": 78,
   "hangyo_file": "yo092.txt",
-  "hangyo_title": "住吉詣"
+  "hangyo_title": "住吉詣",
+  "yomi": "すみよしもうで"
  },
  {
   "title": "誓願寺",
@@ -1156,7 +1162,8 @@
   "frame": 78,
   "frame_end": 87,
   "hangyo_file": "yo082.txt",
-  "hangyo_title": "誓願寺"
+  "hangyo_title": "誓願寺",
+  "yomi": "せいがんじ"
  },
  {
   "title": "西王母",
@@ -1166,7 +1173,8 @@
   "frame": 87,
   "frame_end": 92,
   "hangyo_file": "yo038.txt",
-  "hangyo_title": "西王母"
+  "hangyo_title": "西王母",
+  "yomi": "せいおうぼ"
  },
  {
   "title": "昭君",
@@ -1176,7 +1184,8 @@
   "frame": 92,
   "frame_end": 101,
   "hangyo_file": "yo208.txt",
-  "hangyo_title": "昭君"
+  "hangyo_title": "昭君",
+  "yomi": "しょうくん"
  },
  {
   "title": "善界",
@@ -1186,7 +1195,8 @@
   "frame": 101,
   "frame_end": 108,
   "hangyo_file": "yo214.txt",
-  "hangyo_title": "善界(是界、是我意などとも書く)"
+  "hangyo_title": "善界(是界、是我意などとも書く)",
+  "yomi": "ぜがい"
  },
  {
   "title": "關寺小町",
