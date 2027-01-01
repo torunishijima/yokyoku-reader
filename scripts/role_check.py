@@ -39,6 +39,7 @@ KEYS = {'シテ', 'ツレ', 'ワキ', 'ワキツレ', '地', '子方', 'アイ',
 
 def hangyo_utts(f):
     body = (ROOT / 'work/hangyo' / f).read_text(encoding='utf-8').split('――――', 1)[1]
+    body = re.sub(r'[\x00-\x09\x0b-\x1f]', '', body)   # 制御文字が混ざると読みの位置がずれて止まる（墨染櫻 yo067）
     utts, prev = [], ''
     for l in body.split('\n'):
         m = re.match(r'^([^「」。、\s]{1,14})「(.*)$', l)

@@ -41,7 +41,8 @@ ROLES = ['後ジテ', '前ジテ', '後シテ', '前シテ', 'シテツレ', '�
          'ワキヅレ一同', '獨武者', '後ヅレ', '龍神', '神主', '參詣人', '巫子', '女御', 'ツレ一同',
          '一同', '義仲', '池田', '從兵', '舞陽', '大臣', '夫人', '後子方', '貴妃', '鬼神', '後ワキ', '母', '十郎', '五郎', '師長',
          '法皇', '内侍', '局', '面箱', '貫之', '里人', '淵明', '修靜', '二のツレ',
-         '頼朝', '義實', '實平', '義經', '姉和', '成經', '康頼', '早打']
+         '頼朝', '義實', '實平', '義經', '姉和', '成經', '康頼', '早打',
+         '源氏', '惟光', '隨身', '侍女']
 SHODAN = ['次第', '名ノリ', '名宣', '道行', '一聲', '一セイ', '二句', 'サシ', '下歌', '上歌', 'クリ', 'クセ', 'ロンギ', '待謠', '詞',
           '歌', 'ワカ', 'ノリ地', 'キリ', '掛合', '中ノリ', '大ノリ', '問答', '上', '下', 'カカル', '一']
 # OCR のよくある読み誤り。ここで直した役名も、役名の照合（role_check.py）で半魚文庫と食い違えば画像で確かめる
@@ -229,7 +230,7 @@ def find_bounds(pid, pages, log, extra=()):
         if c and m['band'] in c['at'] and c['at'][m['band']] [0] == m['page'] and abs(c['at'][m['band']][1] - m['x']) < 0.01:
             continue   # 同じ印を二重に読んだもの
         if c and m['band'] in c['at'] and c['at'][m['band']][0] + 1 == m['page'] and m['page'] % 2 and \
-                c['at'][m['band']][1] < 0.07 and m['x'] > 0.9 and (m['v'] is None or m['v'] in c['vals'] or None in c['vals']):
+                c['at'][m['band']][1] < 0.08 and m['x'] > 0.9 and (m['v'] is None or m['v'] in c['vals'] or None in c['vals']):
             # 見開きの継ぎ目の印を、重ねて切った左右の頁の両方から読んだもの（蟻通【五】）。
             # 位置は右頁のままにする（左頁に移すと、右頁の印の後ろの行が前の段に入る。小袖曾我 p1134）
             continue
@@ -245,7 +246,8 @@ def find_bounds(pid, pages, log, extra=()):
         cs.append(dict(at={m['band']: (m['page'], m['x'])}, votes=[m['inner']], vals=[m['v']]))
     for c in cs:   # 頭注の印は、位置が本文・通釈とそろうときだけ数に入れる
         for m in marks:
-            if m['band'] == 'head' and any(pg == m['page'] and abs(x - m['x']) < 0.02 for pg, x in c['at'].values()):
+            # 【間】の印には、近くにある頭注の番号（語釈の【五】など）を混ぜない（須磨源氏 p1499）
+            if m['band'] == 'head' and not ('ai' in c['vals'] and m['v'] != 'ai') and any(pg == m['page'] and abs(x - m['x']) < 0.02 for pg, x in c['at'].values()):
                 c['votes'].append(m['inner']); c['vals'].append(m['v'])
     # 本文・通釈のどちらにもない印は、頭注の印で補う（前後の番号の間に入るときだけ）
     def num(c):
@@ -493,12 +495,13 @@ def read_info(x):
         f = OCR / pid / f'f{base[pid] + p // 2:04d}{"L" if p % 2 else "R"}.txt'
         if f.exists(): txt += f.read_text(encoding='utf-8') + '\n'
     info = {}
-    m = re.search(r'^.*?([觀観寶宝春剛金喜]{1,2}[(（][^)）\n]*[)）]?)', txt, re.M)
-    if m: info['流派'] = m[1]
+    m = re.search(r'^.*?([觀観寶宝春剛金喜]{1,2}[ 　]*[(（][^)）\n]*[)）]?)', txt, re.M)
+    if m: info['流派'] = re.sub(r'\s+', '', m[1])   # 「觀 (寶 春 剛 喜)」のように空白が入ることがある（舍利・西王母）
     # 読み誤った印をそろえる（「時〕」→【時】、「者】」「[者】」→【作者】）
     txt = re.sub(r'[【\[〔]?時[〕\]】]', '【時】', txt)
     txt = re.sub(r'[【\[〔]所[〕\]】]', '【所】', txt)   # 〔所〕（鐵輪）
     txt = re.sub(r'^能柄】', '【能柄】', txt, flags=re.M)   # 開きの括弧の読み落とし（鐵輪）
+    txt = re.sub(r'^人物】', '【人物】', txt, flags=re.M)   # 同（昭君）
     txt = re.sub(r'[【\[〔]人物[〕\]】]', '【人物】', txt)   # 【人物〕（車僧）
     if '【人物】' not in txt:   # 見出しを短い崩れ（「(10」）に読んだとき（草薙）: 能柄の次の行で、役名が続くもの
         txt = re.sub(r'(【能柄】\s*\n[^\n]+\n)[^\n【】]{1,4}\n(?=(?:前|後)?(?:ワキ|シテ))', r'\1【人物】\n', txt)
@@ -645,6 +648,7 @@ def build(title):
             warn.append(f"【{d['label']}】の本文{h}字と通釈{t}字の分量が釣り合わない（段の区切りを確かめる）")
     info = read_info(x)
     if fixes: apply_info_fixes(x, info, fixes, log)
+    if '人物' in info: info['人物'] = info['人物'].strip()   # 訂正で行ごと消した跡の空行（昭君）
     # 「正」が空（欄外のゴミの削除）や（頁全体）の記録は、当たらなくても処理の中で消えている
     unapplied = [f for f in (fixes or []) if f['ocr'] and f['fixed'] and not f['ocr'].startswith('（') and not f.get('applied')]
     for f in unapplied: warn.append(f"訂正を当てられなかった: p{f['page']} {f['ocr']}→{f['fixed']}")
