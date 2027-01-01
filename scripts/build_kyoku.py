@@ -501,7 +501,7 @@ def read_info(x):
         f = OCR / pid / f'f{base[pid] + p // 2:04d}{"L" if p % 2 else "R"}.txt'
         if f.exists(): txt += f.read_text(encoding='utf-8') + '\n'
     info = {}
-    m = re.search(r'^.*?([觀観寶宝春剛金喜]{1,2}[ 　]*[(（][^)）\n]*[)）]?)', txt, re.M)
+    m = re.search(r'^.*?([觀観寶宝春剛金喜]{1,2}[ 　]*[(（](?![^)）\n]*[月季])[^)）\n]*[)）]?)', txt, re.M)
     if m: info['流派'] = re.sub(r'\s+', '', m[1])   # 「觀 (寶 春 剛 喜)」のように空白が入ることがある（舍利・西王母）
     else:   # 括弧のない流派（「代主觀」「鵜祭春」）や、流派の字を読み誤ったもの（大江山）: 「解説」の前の行の、曲名の後ろ
         m = re.search(r'^([^\n]+)\n解説', txt, re.M)
@@ -539,7 +539,8 @@ SUMMARY_MARK = '（梗概）'   # 訂正記録のこの行が「梗概を原本�
 def apply_info_fixes(x, info, fixes, log):
     """解説の頁（曲の最初の 3 頁）の訂正を曲情報に当てる。本文・通釈に当たらなかったものだけ"""
     for fx in fixes:
-        if fx.get('applied') or not fx['ocr'] or fx['ocr'].startswith('（') or not (x['page'] <= fx['page'] <= x['page'] + 2): continue
+        # 備考が「流派」で始まる訂正（行の削除を除く）は、切り出しの同じ文字列に先に当たっていても曲情報に当てる（淡路は解説の頁も切り出しに入っている）
+        if (fx.get('applied') and not (fx['fixed'] and fx['note'].startswith('流派'))) or not fx['ocr'] or fx['ocr'].startswith('（') or not (x['page'] <= fx['page'] <= x['page'] + 2): continue
         for k in ('梗概', '人物', '能柄', '所', '時', '流派'):
             if fx['ocr'] in info.get(k, ''):
                 info[k] = info[k].replace(fx['ocr'], fx['fixed'], 1); fx['applied'] = True
