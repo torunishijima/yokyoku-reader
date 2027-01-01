@@ -43,7 +43,7 @@ ROLES = ['後ジテ', '前ジテ', '後シテ', '前シテ', 'シテツレ', '�
          '法皇', '内侍', '局', '面箱', '貫之', '里人', '淵明', '修靜', '二のツレ',
          '頼朝', '義實', '實平', '義經', '姉和', '成經', '康頼', '早打',
          '源氏', '惟光', '隨身', '侍女']
-SHODAN = ['次第', '名ノリ', '名宣', '道行', '一聲', '一セイ', '二句', 'サシ', '下歌', '上歌', 'クリ', 'クセ', 'ロンギ', '待謠', '詞',
+SHODAN = ['次第', 'クドキ', '名ノリ', '名宣', '道行', '一聲', '一セイ', '二句', 'サシ', '下歌', '上歌', 'クリ', 'クセ', 'ロンギ', '待謠', '詞',
           '歌', 'ワカ', 'ノリ地', 'キリ', '掛合', '中ノリ', '大ノリ', '問答', '上', '下', 'カカル', '一']
 # OCR のよくある読み誤り。ここで直した役名も、役名の照合（role_check.py）で半魚文庫と食い違えば画像で確かめる
 ROLE_MISREAD = {'ッキ': 'ワキ', 'ット': 'ワキ', 'ッレ': 'ツレ', 'シァ': 'シテ', 'ジテ': 'シテ', 'び': 'シテ', '邦': '地',
@@ -222,7 +222,9 @@ def find_bounds(pid, pages, log, extra=()):
             m = re.match(r'^＊?【([^】]{0,3})】', l['t'])
             if m and unicodedata.normalize('NFC', m[1]) not in ('能柄', '人物', '所', '時', '作者', '異稱', '梗槪', '梗概', '出典', '槪評', '概評', '物着', '序') \
                     and not re.match(r'^[^「『。、\s]{1,6}[「『]', l['t'][m.end():]):   # 〔考異〕の「【四】ワキ「…」は段の印ではない
-                marks.append(dict(l, page=page, inner=m[1], v=mark_value(m[1])))
+                # 【間】が間狂言の長い行の頭に付いているもの（道成寺 p1796）は、本文の印として数える
+                band = 'honbun' if l['band'] == 'prose' and m[1] in AI_MARK else l['band']
+                marks.append(dict(l, band=band, page=page, inner=m[1], v=mark_value(m[1])))
     order = lambda m: (m['page'], -m['x'])
     cs = []
     for m in sorted((m for m in marks if m['band'] in ('honbun', 'tsushaku')), key=order):
@@ -371,8 +373,9 @@ def parse_honbun(lines, log, state, in_ai=False):
 # ---------- 間狂言 ----------
 # 間狂言は本文・通釈の段をまたぐ長い行で組まれていて、曲ごとの切り出し（split_taikan.py）では散文として除かれている。
 # 中入（または【間】の印）から次の段の印までの範囲を、元の OCR からまとめて取り出す。半魚文庫に対応がないので照合はしていない。
-def extract_ai(pid, start, end, last_page, log, fixes=None):
+def extract_ai(pid, start, end, last_page, log, fixes=None, at_mark=False):
     """start/end: (頁, x)。end が None なら曲の終わりまで。発言の並びを返す。
+    at_mark: start が【間】の印の位置（中入の位置でない）。印と同じ行に続くト書きも取る（道成寺 p1796・善界 p1603）
     fixes: 本文・通釈に当たらなかった訂正記録（間狂言は OCR の生の行から組むので、ここで当てる）"""
     pages = []
     for pg in range(start[0], (end[0] if end else last_page) + 1):
@@ -380,7 +383,9 @@ def extract_ai(pid, start, end, last_page, log, fixes=None):
         for l in raw_lines(pid, pg):
             if l['band'] == 'head' or (l['band'] == 'tsushaku' and l['h'] < 0.45): continue
             allt.append((l['x'], clean(l['t'])))
-            if pg == start[0] and l['x'] >= start[1] - 0.003: continue
+            if pg == start[0] and l['x'] >= start[1] - 0.003:
+                m = DAN_LINE.match(l['t']) if at_mark and abs(l['x'] - start[1]) < 0.01 else None
+                if not (m and m[1] in AI_MARK and clean(m[3] or '')): continue
             if end and pg == end[0] and l['x'] <= end[1] + 0.003: continue
             t = clean(l['t'])
             if not t or re.fullmatch(r'[\d\s\-ー―・.I|l]+', t) or sum(c in '- ー―' for c in l['t']) > len(l['t']) / 2: continue
@@ -388,16 +393,17 @@ def extract_ai(pid, start, end, last_page, log, fixes=None):
             ls.append(dict(l, t=t))
         ls.sort(key=lambda l: -l['x'])
         allt.sort(key=lambda a: -a[0])
-        pages.append(dict(page=pg, img=f"{base[pid] + pg // 2:04d}{'L' if pg % 2 else 'R'}", lines=ls, allt=[t for _, t in allt]))
+        pages.append(dict(page=pg, img=f"{base[pid] + pg // 2:04d}{'L' if pg % 2 else 'R'}", lines=ls, allt=allt))
     if pages and pages[0]['img'].endswith('L'):   # 最初の頁が左頁なら、その右頁の終わりとも照合する
         prev = sorted(((l['x'], clean(l['t'])) for l in raw_lines(pid, start[0] - 1) if l['band'] != 'head'), key=lambda a: -a[0])
-        pages.insert(0, dict(page=start[0] - 1, img=pages[0]['img'][:4] + 'R', lines=[], allt=[t for _, t in prev], dummy=True))
+        pages.insert(0, dict(page=start[0] - 1, img=pages[0]['img'][:4] + 'R', lines=[], allt=prev, dummy=True))
     for i, p in enumerate(pages):   # 見開きの継ぎ目で二重に出た行
         if i and p['img'].endswith('L') and pages[i - 1]['img'] == p['img'][:4] + 'R':
             tail = pages[i - 1]['allt'][-5:]   # 範囲で絞る前の、右頁の終わりの行
             # 長い行は一部が重なるだけで似て見えるので、ほぼ同じ行だけを重複とする
             same = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio() >= 0.85 and min(len(a), len(b)) / max(len(a), len(b)) > 0.8
-            js = [j for j, l in enumerate(p['lines'][:5]) if any(same(l['t'], t) for t in tail)]
+            # 見開きの同じ位置にある行だけ（左右の画像の切り始めの差は見開きの幅の 48%。同じ短い行「ワキ「…………」がくり返される。墨染櫻 p1511）
+            js = [j for j, l in enumerate(p['lines'][:5]) if any(same(l['t'], t) and abs(l['x'] - x - 0.48 / 0.52) < 0.02 for x, t in tail)]
             if js: del p['lines'][:js[-1] + 1]
     pages = [p for p in pages if not p.get('dummy')]
     # 本文・通釈に当たらなかった訂正と、備考が「間狂言」で始まる訂正（切り出しにも同じ行があって先に当たる場合）
@@ -497,6 +503,10 @@ def read_info(x):
     info = {}
     m = re.search(r'^.*?([觀観寶宝春剛金喜]{1,2}[ 　]*[(（][^)）\n]*[)）]?)', txt, re.M)
     if m: info['流派'] = re.sub(r'\s+', '', m[1])   # 「觀 (寶 春 剛 喜)」のように空白が入ることがある（舍利・西王母）
+    else:   # 括弧のない流派（「代主觀」「鵜祭春」）や、流派の字を読み誤ったもの（大江山）: 「解説」の前の行の、曲名の後ろ
+        m = re.search(r'^([^\n]+)\n解説', txt, re.M)
+        rest = re.sub(r'\s+', '', m[1])[len(x['title']):] if m else ''
+        if re.fullmatch(r'[觀観寶宝春剛金喜]|.[(（][^)）]+[)）]', rest): info['流派'] = rest
     # 読み誤った印をそろえる（「時〕」→【時】、「者】」「[者】」→【作者】）
     txt = re.sub(r'[【\[〔]?時[〕\]】]', '【時】', txt)
     txt = re.sub(r'[【\[〔]所[〕\]】]', '【所】', txt)   # 〔所〕（鐵輪）
@@ -607,16 +617,18 @@ def build(title):
         if not d['lines'] and not t['lines'] and not d['ai']: continue
         nxt = hpos(bounds[i + 1]) if i + 1 < len(bounds) else None
         if d['ai']:
-            start = hpos(bounds[i])
+            start = hpos(bounds[i]); at_mark = True
             if dan and dan[-1]['honbun'] and dan[-1]['honbun'][-1]['type'] == 'ai':
+                at_mark = False
                 start = tuple(dan[-1]['honbun'].pop()['start'])   # 中入の後と【間】の両方で間狂言になったときは一つに
                 d['page'] = start[0]
             hon = [dict(type='ai', start=list(start))]
         else:
+            at_mark = False
             hon = parse_honbun(d['lines'], log, state)
         if hon and hon[-1]['type'] == 'ai' and not (i + 1 < len(bounds) and bounds[i + 1]['ai']):   # 次が【間】の段ならそちらでまとめる
             ai = hon[-1]
-            ai['items'] = extract_ai(x['pid'], tuple(ai['start']), nxt, last_page, log, fixes)
+            ai['items'] = extract_ai(x['pid'], tuple(ai['start']), nxt, last_page, log, fixes, at_mark)
             ai['pages'] = [ai['start'][0], nxt[0] if nxt else last_page]
             if not ai['items']:
                 # 中入の後に散文（間狂言の組み方）が一行もなければ、間狂言のない中入（藍染川の入水など）

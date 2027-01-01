@@ -20,7 +20,7 @@ mc = (ROOT / 'scripts/make_checks.py').read_text(encoding='utf-8').split('\ndef 
 exec(mc)    # half（片ページ画像）
 TOC = json.loads((ROOT / 'data/yokyoku/taikan_toc.json').read_text(encoding='utf-8'))
 
-SHODAN = r'(詞|サシ|上歌|下歌|歌|上|下|次第|一セイ|一声|一聲|セイ|クリ|クセ|ロンギ|キリ|道行|ワカ|ノリ|待謡|待謠|名ノリ|カカル|呼掛|上ゲ歌|下ゲ歌|二ノ句|二句|中ノリ|大ノリ|掛ケ合|掛合)'
+SHODAN = r'(詞|クドキ|サシ|上歌|下歌|歌|上|下|次第|一セイ|一声|一聲|セイ|クリ|クセ|ロンギ|キリ|道行|ワカ|ノリ|待謡|待謠|名ノリ|カカル|呼掛|上ゲ歌|下ゲ歌|二ノ句|二句|中ノリ|大ノリ|掛ケ合|掛合)'
 def role_key(label, prev=''):
     """役名 → 区分（シテ・ツレ・ワキ・ワキツレ・地・子方・アイ・同吟）。小段名だけなら直前の区分"""
     if not label: return prev
