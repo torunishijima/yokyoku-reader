@@ -4,7 +4,7 @@
 あわせて、トップページ（index.html）の曲の一覧と、sitemap.xml を書き換える。
 ページは直接直さず、曲データを直して（build_kyoku.py）作り直す。build_index.py を動かすと、続けてこれも動く。
 使い方: build_pages.py（引数なし。全曲を作り直し、index.json にない曲のページは除く）"""
-import html, json, re
+import hashlib, html, json, re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -14,6 +14,10 @@ SITE = 'https://torunishijima.github.io/yokyoku-reader/'   # 公開先。住所�
 ns = {}   # 旧字→新字の表は collate.py のものを使う
 exec('\n'.join(l for l in (ROOT / 'scripts/collate.py').read_text(encoding='utf-8').split('\n') if l.startswith(('OLD', 'NEW'))), ns)
 TR = str.maketrans(ns['OLD'], ns['NEW'])
+
+def ver(name):
+    """書式・スクリプトの住所に中身の印を付ける。中身が変わると住所も変わり、ブラウザに残った古いものが使われない"""
+    return f'{name}?v={hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:8]}'
 
 def esc(s): return html.escape(str(s), quote=True)
 def ndl(k, page): return f"{k['ndl_url']}/1/{k['frame_base'] + page // 2}"
@@ -91,7 +95,7 @@ def page(k, yomi):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head}
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../{ver('style.css')}">
 </head>
 <body>
 <header class="site">
@@ -100,7 +104,7 @@ def page(k, yomi):
 </header>
 <main id="app">
 {BACK}
-<h1 class="kyoku">{esc(t)}{f'<span class="yomi">{esc(yomi)}</span>' if yomi else ''}</h1>
+<h1 class="kyoku">{esc(t)}{f'<small class="yomi">{esc(yomi)}</small>' if yomi else ''}</h1>
 {info(k)}
 <div class="toolbar"><div class="row"><div class="tabs" role="group" aria-label="表示">
 <button data-view="both" aria-pressed="true">本文と通釈</button>
@@ -119,7 +123,7 @@ def page(k, yomi):
 {BACK}
 </main>
 {FOOT}
-<script src="../../kyoku.js"></script>
+<script src="../../{ver('kyoku.js')}"></script>
 </body>
 </html>
 '''
@@ -140,6 +144,9 @@ def main():
     top = ROOT / 'index.html'
     s, n = re.subn(r'(<!-- 曲の一覧.*?-->\n).*?(<!-- /曲の一覧 -->)', lambda m: f'{m[1]}<ul class="list">\n{items}\n</ul>\n{m[2]}', top.read_text(encoding='utf-8'), flags=re.S)
     assert n == 1, 'index.html に一覧の印がない'
+    for name in ('style.css', 'app.js'):
+        s, n = re.subn(rf'"{re.escape(name)}(\?v=\w+)?"', f'"{ver(name)}"', s)
+        assert n == 1, f'index.html に {name} がない'
     top.write_text(s, encoding='utf-8')
     urls = [SITE] + [song_url(r['title']) for r in idx]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
