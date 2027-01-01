@@ -51,11 +51,12 @@ def tsushaku(it):
     if it['type'] == 'gloss': return f'<div class="t gloss">{esc(re.sub(r"^[(（]|[)）]$", "", it["text"]))}</div>'
     return f'<div class="t {esc(it["type"])}">{esc(it["text"])}</div>'
 
-def info(k):
+def info(k, ishou):
     i = k.get('info', {})
     rows = ''.join(f'<dt>{t}</dt><dd>{esc(i[t]).replace(chr(10), "<br>")}</dd>' for t in ('能柄', '人物', '所', '時', '流派') if i.get(t))
-    mark = '（原本と照合済み）' if k['check'].get('summary') == '確認済み' else '（未検証）'
-    summ = f'<div class="summary"><h2>梗概{mark}</h2><p>{esc(i["梗概"])}</p></div>' if i.get('梗概') else ''
+    if ishou: rows = f'<dt>別名</dt><dd>{esc(ishou)}</dd>' + rows   # 大観の解説【異稱】の文
+    mark = '・原本と照合済み' if k['check'].get('summary') == '確認済み' else '・未検証'
+    summ = f'<div class="summary"><h2>梗概（あらすじ）{mark}</h2><p>{esc(i["梗概"])}</p></div>' if i.get('梗概') else ''
     src = ext(ndl(k, k['start_page']), f'解説の原本 {k["start_page"]}頁 ↗')
     return f'<dl class="meta">{rows}</dl>\n{summ}\n<p class="meta-src">{src}</p>'
 
@@ -64,18 +65,48 @@ def dan(d, k):
     no = d['no'] if d.get('no') is not None else 'ai'
     return (f'<section class="dan" id="dan{no}">\n<div class="dan-head"><h2>【{esc(d["label"])}】</h2>{ext(ndl(k, d["page"]), f"原本 {d['page']}頁 ↗")}</div>\n'
             f'<div class="cols">\n<div class="col-gen"><div class="col-label">本文</div>{"".join(honbun(i, k) for i in d["honbun"])}</div>\n'
-            f'<div class="col-tsu"><div class="col-label">通釈</div>{tsu}</div>\n</div>\n</section>')
+            f'<div class="col-tsu"><div class="col-label">通釈（現代語訳）</div>{tsu}</div>\n</div>\n</section>')
 
 BACK = '<a href="../../" class="back">← 曲の一覧に戻る</a>'
 FOOT = re.search(r'<footer class="site">.*?</footer>', (ROOT / 'index.html').read_text(encoding='utf-8'), re.S)[0].replace('"#/', '"../../#/')
 
 def song_url(t): return f'{SITE}kyoku/{quote(t)}/'
 
-def page(k, yomi):
-    t = k['title']; new = t.translate(TR)
-    names = '・'.join(x for x in (new if new != t else '', yomi) if x)   # 新字と読みでも見つかるように
-    title = f'{t}{f"（{names}）" if names else ""} 謡曲の詞章と現代語訳｜謡曲リーダー'
-    desc = f'能「{new}」{f"（{yomi}）" if yomi else ""}の詞章（謡の本文）と通釈（現代語訳）を、段ごとに並べて読めます。' + (k.get('info', {}).get('梗概') or '')
+GROUPS = ('別曲', '脇能', '初番目', '二番目', '三番目', '四番目', '五番目')
+def group(nougara):
+    """関連する曲を選ぶための能柄。「三・四番目」は三番目、「四・五番目」は四番目、「祝言能(脇能)」は脇能に入れる"""
+    t = re.sub(r'^([三四])・[四五]番目', r'\1番目', nougara).replace('祝言能(脇能)', '脇能')
+    return next((g for g in GROUPS if t.startswith(g)), '')
+
+def related(r, idx):
+    """同じ能柄の曲へのリンク。目次でこの曲の次から順に 12 曲（終わりまで行ったら初めへ戻る）"""
+    g = group(r['nougara']); same = [x for x in idx if g and group(x['nougara']) == g]
+    i = next((n for n, x in enumerate(same) if x is r), 0)
+    links = ''.join(f'<li><a href="../{quote(x["title"])}/">{esc(x["title"])}</a></li>' for x in (same[i + 1:] + same[:i])[:12])
+    return f'<nav class="related"><h2>ほかの{g}の曲</h2><ul>{links}</ul></nav>' if links else ''
+
+def ld(r, new, desc, url):
+    """構造化データ（検索エンジン向け。画面には出ない）"""
+    names = list(dict.fromkeys(x for x in (r['title'], r['yomi'], *r['alt']) if x and x != new))
+    data = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CreativeWork', 'name': new, 'alternateName': names, 'description': desc, 'genre': ['能', '謡曲'], 'inLanguage': 'ja', 'url': url,
+         'isAccessibleForFree': True, 'license': 'https://creativecommons.org/licenses/by/4.0/deed.ja',
+         'isBasedOn': {'@type': 'Book', 'name': f"謡曲大観 {r['volume']}", 'author': {'@type': 'Person', 'name': '佐成謙太郎'},
+                       'publisher': {'@type': 'Organization', 'name': '明治書院'}}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': '謡曲リーダー', 'item': SITE},
+            {'@type': 'ListItem', 'position': 2, 'name': new, 'item': url}]}]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+
+def page(k, r, idx, ishou):
+    t = k['title']; new = t.translate(TR); yomi = r['yomi']
+    # 題は新字の曲名で始め、底本の字・読み・他流での曲名（「喜多流では〔小原御幸〕と書く」など）でも見つかるようにする
+    ryu = [a.translate(TR) for a in re.findall(r'(?:流|金剛)では〔([^〕]+)〕', ishou) if a in r['alt']]
+    names = '・'.join(dict.fromkeys(x for x in (t, yomi, *ryu) if x and x != new))
+    title = f'能「{new}」{f"（{names}）" if names else ""}の詞章・現代語訳・あらすじ｜謡曲リーダー'
+    alt = [a.translate(TR) for a in r['alt']]
+    desc = (f'能「{new}」{f"（{yomi}）" if yomi else ""}のあらすじと、詞章（謡の本文）・通釈（現代語訳）の全文。段ごとに並べて読めます。'
+            + (f'別名：{"、".join(alt[:3])}。' if alt else '') + (k.get('info', {}).get('梗概') or ''))
     desc = desc if len(desc) <= 120 else desc[:119] + '…'
     url = song_url(t)
     head = f'''<title>{esc(title)}</title>
@@ -87,7 +118,8 @@ def page(k, yomi):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}ogp.png">
-<meta name="twitter:card" content="summary_large_image">'''
+<meta name="twitter:card" content="summary_large_image">
+{ld(r, new, desc, url)}'''
     return f'''<!doctype html>
 <html lang="ja">
 <!-- scripts/build_pages.py が作るページ。直接直さない -->
@@ -105,7 +137,7 @@ def page(k, yomi):
 <main id="app">
 {BACK}
 <h1 class="kyoku">{esc(t)}{f'<small class="yomi">{esc(yomi)}</small>' if yomi else ''}</h1>
-{info(k)}
+{info(k, ishou)}
 <div class="toolbar"><div class="row"><div class="tabs" role="group" aria-label="表示">
 <button data-view="both" aria-pressed="true">本文と通釈</button>
 <button data-view="gen" aria-pressed="false">本文のみ</button>
@@ -120,6 +152,7 @@ def page(k, yomi):
 各段や曲情報の下の「原本」から{ext(k['ndl_url'], '国立国会図書館デジタルコレクション')}の画像で確かめられます。話者の色分けは役名からの推定です。</p>
 <p><a href="../../#/about">凡例</a></p>
 </div>
+{related(r, idx)}
 {BACK}
 </main>
 {FOOT}
@@ -130,11 +163,12 @@ def page(k, yomi):
 
 def main():
     idx = json.loads((YK / 'index.json').read_text(encoding='utf-8'))
+    ishou = {x['title']: x.get('ishou', '') for x in json.loads((YK / 'taikan_toc.json').read_text(encoding='utf-8'))}
     for r in idx:
         k = json.loads((YK / 'kyoku' / f"{r['title']}.json").read_text(encoding='utf-8'))
         out = ROOT / 'kyoku' / r['title'] / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(k, r['yomi']), encoding='utf-8')
+        out.write_text(page(k, r, idx, ishou[r['title']]), encoding='utf-8')
     titles = {r['title'] for r in idx}
     for f in (ROOT / 'kyoku').glob('*/index.html'):   # 一覧から外れた曲のページ
         if f.parent.name not in titles: f.unlink(); f.parent.rmdir()

@@ -8,7 +8,8 @@
   "frame_end": 26,
   "hangyo_file": "yo001.txt",
   "hangyo_title": "翁",
-  "yomi": "おきな"
+  "yomi": "おきな",
+  "ishou": "古くは〔式三番〕といつた。この詞章を特に「神歌」といふ。"
  },
  {
   "title": "鸚鵡小町",
@@ -30,7 +31,8 @@
   "frame_end": 40,
   "hangyo_file": "yo140.txt",
   "hangyo_title": "阿漕",
-  "yomi": "あこぎ"
+  "yomi": "あこぎ",
+  "ishou": "古謠本には〔阿濃〕〔阿古貴〕〔阿古木〕などの字を當てたものもある。"
  },
  {
   "title": "蘆刈",
@@ -74,7 +76,8 @@
   "frame_end": 81,
   "hangyo_file": "yo236.txt",
   "hangyo_title": "安達原(観世流以外にては黒塚といふ)",
-  "yomi": "あだちがはら"
+  "yomi": "あだちがはら",
+  "ishou": "觀世流以外の寶生・金春・金剛及び喜多流では〔黒塚〕と題してゐるが、古記録にはみな〔安達原〕とある。"
  },
  {
   "title": "敦盛",
@@ -118,7 +121,8 @@
   "frame_end": 114,
   "hangyo_file": "yo246.txt",
   "hangyo_title": "海士",
-  "yomi": "あま"
+  "yomi": "あま",
+  "ishou": "觀世流では〔海士〕と書いてゐるが、他の四流では〔海人〕の字をあててゐる。"
  },
  {
   "title": "綾鼓",
@@ -162,7 +166,8 @@
   "frame_end": 143,
   "hangyo_file": "yo131.txt",
   "hangyo_title": "藍染川",
-  "yomi": "あいそめがわ"
+  "yomi": "あいそめがわ",
+  "ishou": "〔染川〕ともいつた。"
  },
  {
   "title": "碇潜",
@@ -184,7 +189,8 @@
   "frame_end": 157,
   "hangyo_file": "yo059.txt",
   "hangyo_title": "生田敦盛(金春流にては生田といふ)",
-  "yomi": "いくたあつもり"
+  "yomi": "いくたあつもり",
+  "ishou": "〔生田〕ともいふ。"
  },
  {
   "title": "一角仙人",
@@ -228,7 +234,8 @@
   "frame_end": 183,
   "hangyo_file": "yo112.txt",
   "hangyo_title": "浮舟",
-  "yomi": "うきふね"
+  "yomi": "うきふね",
+  "ishou": "〔浮船〕とも書く。"
  },
  {
   "title": "雨月",
@@ -283,7 +290,8 @@
   "frame_end": 217,
   "hangyo_file": "yo139.txt",
   "hangyo_title": "善知鳥",
-  "yomi": "うとう"
+  "yomi": "うとう",
+  "ishou": "喜多流では〔烏頭〕と書く。"
  },
  {
   "title": "采女",
@@ -371,7 +379,8 @@
   "frame_end": 272,
   "hangyo_file": "yo026.txt",
   "hangyo_title": "江島",
-  "yomi": "えのしま"
+  "yomi": "えのしま",
+  "ishou": "〔江之島〕〔江野島〕とも書き、〔榎島〕とも書いた。"
  },
  {
   "title": "箙",
@@ -382,7 +391,8 @@
   "frame_end": 280,
   "hangyo_file": "yo046.txt",
   "hangyo_title": "箙",
-  "yomi": "えびら"
+  "yomi": "えびら",
+  "ishou": "古くは〔箙梅〕といつた。"
  },
  {
   "title": "老松",
@@ -393,7 +403,8 @@
   "frame_end": 287,
   "hangyo_file": "yo013.txt",
   "hangyo_title": "老松",
-  "yomi": "おいまつ"
+  "yomi": "おいまつ",
+  "ishou": "古く〔追松〕とも書いた。"
  },
  {
   "title": "大原御幸",
@@ -404,7 +415,8 @@
   "frame_end": 296,
   "hangyo_file": "yo102.txt",
   "hangyo_title": "大原御幸",
-  "yomi": "おはらごこう"
+  "yomi": "おはらごこう",
+  "ishou": "喜多流では〔小原御幸〕と書く。"
  },
  {
   "title": "大江山",
@@ -437,7 +449,8 @@
   "frame_end": 320,
   "hangyo_file": "yo207.txt",
   "hangyo_title": "項羽",
-  "yomi": "こうう"
+  "yomi": "こうう",
+  "ishou": "〔美人草〕ともいつた。"
  },
  {
   "title": "高野物狂",
@@ -492,7 +505,8 @@
   "frame_end": 360,
   "hangyo_file": "yo227.txt",
   "hangyo_title": "春日龍神",
-  "yomi": "かすがりゅうじん"
+  "yomi": "かすがりゅうじん",
+  "ishou": "〔明慧上人〕ともいつた。"
  },
  {
   "title": "合浦",
@@ -503,7 +517,8 @@
   "frame_end": 364,
   "hangyo_file": "yo251.txt",
   "hangyo_title": "合甫",
-  "yomi": "かっぽ"
+  "yomi": "かっぽ",
+  "ishou": "〔合甫〕とも書き、古くは「合浦の玉」といつた。"
  },
  {
   "title": "葛城",
@@ -547,7 +562,8 @@
   "frame_end": 23,
   "hangyo_file": "yo027.txt",
   "hangyo_title": "賀茂",
-  "yomi": "かも"
+  "yomi": "かも",
+  "ishou": "古く〔矢立鴨〕〔矢立加茂〕ともいつた。"
  },
  {
   "title": "賀茂物狂",
@@ -558,7 +574,8 @@
   "frame_end": 30,
   "hangyo_file": "yo122.txt",
   "hangyo_title": "賀茂物狂",
-  "yomi": "かもものぐるい"
+  "yomi": "かもものぐるい",
+  "ishou": "〔加茂物狂〕又は〔鴨物狂〕とも書く。"
  },
  {
   "title": "通小町",
@@ -569,7 +586,8 @@
   "frame_end": 37,
   "hangyo_file": "yo137.txt",
   "hangyo_title": "通小町",
-  "yomi": "かよいこまち"
+  "yomi": "かよいこまち",
+  "ishou": "古く〔四位少將〕といつた。"
  },
  {
   "title": "邯鄲",
@@ -580,7 +598,8 @@
   "frame_end": 45,
   "hangyo_file": "yo183.txt",
   "hangyo_title": "邯鄲",
-  "yomi": "かんたん"
+  "yomi": "かんたん",
+  "ishou": "〔邯鄲枕〕ともいつた。"
  },
  {
   "title": "咸陽宮",
@@ -602,7 +621,8 @@
   "frame_end": 57,
   "hangyo_file": "yo184.txt",
   "hangyo_title": "菊慈童",
-  "yomi": "きくじどう"
+  "yomi": "きくじどう",
+  "ishou": "もと〔枕慈童〕といひ、現在も寶生・金剛・喜多の諸流では〔枕慈童〕といつてゐる。觀世流にも〔枕慈童〕があるが、それはこれとは別な曲である。また貞享三年の番外百番には〔菊士童〕があるが、これも本曲とは別である。"
  },
  {
   "title": "木曾",
@@ -613,7 +633,8 @@
   "frame_end": 62,
   "hangyo_file": "yo168.txt",
   "hangyo_title": "木曽",
-  "yomi": "きそ"
+  "yomi": "きそ",
+  "ishou": "〔木曾願書〕ともいふ。"
  },
  {
   "title": "砧",
@@ -624,7 +645,8 @@
   "frame_end": 70,
   "hangyo_file": "yo133.txt",
   "hangyo_title": "砧",
-  "yomi": "きぬた"
+  "yomi": "きぬた",
+  "ishou": "〔碪〕とも書く。"
  },
  {
   "title": "淸經",
@@ -635,7 +657,8 @@
   "frame_end": 78,
   "hangyo_file": "yo055.txt",
   "hangyo_title": "清経",
-  "yomi": "きよつね"
+  "yomi": "きよつね",
+  "ishou": "〔淸常〕とも書いた。"
  },
  {
   "title": "祇王",
@@ -646,7 +669,8 @@
   "frame_end": 84,
   "hangyo_file": "yo097.txt",
   "hangyo_title": "祇王",
-  "yomi": "ぎおう"
+  "yomi": "ぎおう",
+  "ishou": "喜多流では〔二人祇王〕といつた。"
  },
  {
   "title": "金札",
@@ -712,7 +736,8 @@
   "frame_end": 123,
   "hangyo_file": "yo206.txt",
   "hangyo_title": "熊坂",
-  "yomi": "くまさか"
+  "yomi": "くまさか",
+  "ishou": "古く〔幽靈熊坂〕ともいつた。"
  },
  {
   "title": "鞍馬天狗",
@@ -745,7 +770,8 @@
   "frame_end": 144,
   "hangyo_file": "yo039.txt",
   "hangyo_title": "呉服",
-  "yomi": "くれは"
+  "yomi": "くれは",
+  "ishou": "〔吳羽〕〔吳機〕とも書いた。"
  },
  {
   "title": "皇帝",
@@ -756,7 +782,8 @@
   "frame_end": 149,
   "hangyo_file": "yo241.txt",
   "hangyo_title": "皇帝",
-  "yomi": "こうてい"
+  "yomi": "こうてい",
+  "ishou": "〔明王鏡〕〔玄宗〕〔御惱楊貴妃〕ともいつた。"
  },
  {
   "title": "花月",
@@ -767,7 +794,8 @@
   "frame_end": 155,
   "hangyo_file": "yo177.txt",
   "hangyo_title": "花月",
-  "yomi": "かげつ"
+  "yomi": "かげつ",
+  "ishou": "〔果月〕とも書いた。"
  },
  {
   "title": "現在七面",
@@ -800,7 +828,8 @@
   "frame_end": 180,
   "hangyo_file": "yo245.txt",
   "hangyo_title": "絃上",
-  "yomi": "げんじょう"
+  "yomi": "げんじょう",
+  "ishou": "〔玄上〕とも、〔玄象〕とも書いた。"
  },
  {
   "title": "源太夫",
@@ -833,7 +862,8 @@
   "frame_end": 205,
   "hangyo_file": "yo161.txt",
   "hangyo_title": "小督",
-  "yomi": "こごう"
+  "yomi": "こごう",
+  "ishou": "〔仲國〕ともいつた。"
  },
  {
   "title": "小鍛冶",
@@ -899,7 +929,8 @@
   "frame_end": 250,
   "hangyo_file": "yo095.txt",
   "hangyo_title": "草子洗小町",
-  "yomi": "そうしあらいこまち"
+  "yomi": "そうしあらいこまち",
+  "ishou": "略して〔草子洗〕ともいひ、寶生・金剛では〔草子洗〕を本題としてゐる。"
  },
  {
   "title": "逆矛",
@@ -921,7 +952,8 @@
   "frame_end": 261,
   "hangyo_file": "yo100.txt",
   "hangyo_title": "鷺",
-  "yomi": "さぎ"
+  "yomi": "さぎ",
+  "ishou": "古く〔五位鷺〕といつた。"
  },
  {
   "title": "櫻川",
@@ -943,7 +975,8 @@
   "frame_end": 282,
   "hangyo_file": "yo054.txt",
   "hangyo_title": "実盛",
-  "yomi": "さねもり"
+  "yomi": "さねもり",
+  "ishou": "〔眞盛〕とも書き、〔篠原〕又は〔篠原眞盛〕ともいつた。"
  },
  {
   "title": "佐保山",
@@ -976,7 +1009,8 @@
   "frame_end": 302,
   "hangyo_file": "yo004.txt",
   "hangyo_title": "志賀",
-  "yomi": "しが"
+  "yomi": "しが",
+  "ishou": "古く〔黒主〕といひ、また〔志賀黒主〕ともいつた。"
  },
  {
   "title": "七騎落",
@@ -1020,7 +1054,8 @@
   "frame_end": 336,
   "hangyo_file": "yo198.txt",
   "hangyo_title": "正尊",
-  "yomi": "しょうぞん"
+  "yomi": "しょうぞん",
+  "ishou": "〔正存〕〔昌俊〕とも書き、古く〔土佐正存〕ともいつた。"
  },
  {
   "title": "石橋",
@@ -1031,7 +1066,8 @@
   "frame_end": 341,
   "hangyo_file": "yo250.txt",
   "hangyo_title": "石橋",
-  "yomi": "しゃっきょう"
+  "yomi": "しゃっきょう",
+  "ishou": "古く〔獅子〕といつたらしい。"
  },
  {
   "title": "舍利",
@@ -1064,7 +1100,8 @@
   "frame_end": 22,
   "hangyo_file": "yo154.txt",
   "hangyo_title": "俊寛(喜多流にては鬼界島といふ)",
-  "yomi": "しゅんかん"
+  "yomi": "しゅんかん",
+  "ishou": "喜多流では〔鬼界島〕といふ。"
  },
  {
   "title": "俊成忠度",
@@ -1075,7 +1112,8 @@
   "frame_end": 28,
   "hangyo_file": "yo048.txt",
   "hangyo_title": "俊成忠度",
-  "yomi": "しゅんぜいただのり"
+  "yomi": "しゅんぜいただのり",
+  "ishou": "〔俊成忠則〕とも書き、〔五條忠度〕ともいつた。"
  },
  {
   "title": "鐘馗",
@@ -1108,7 +1146,8 @@
   "frame_end": 49,
   "hangyo_file": "yo007.txt",
   "hangyo_title": "代主",
-  "yomi": "しろぬし"
+  "yomi": "しろぬし",
+  "ishou": "〔白主〕とも書き、〔葛城加茂〕又は〔葛城鴨〕ともいつた。"
  },
  {
   "title": "須磨源氏",
@@ -1141,7 +1180,8 @@
   "frame_end": 72,
   "hangyo_file": "yo116.txt",
   "hangyo_title": "隅田川",
-  "yomi": "すみだがわ"
+  "yomi": "すみだがわ",
+  "ishou": "〔角田川〕とも書く。"
  },
  {
   "title": "住吉詣",
@@ -1185,7 +1225,8 @@
   "frame_end": 101,
   "hangyo_file": "yo208.txt",
   "hangyo_title": "昭君",
-  "yomi": "しょうくん"
+  "yomi": "しょうくん",
+  "ishou": "〔照君〕とも書く。〔王昭君〕ともいつた。"
  },
  {
   "title": "善界",
@@ -1196,7 +1237,8 @@
   "frame_end": 108,
   "hangyo_file": "yo214.txt",
   "hangyo_title": "善界(是界、是我意などとも書く)",
-  "yomi": "ぜがい"
+  "yomi": "ぜがい",
+  "ishou": "寶生・金春・喜多の三流では〔是界〕と書き、金剛流では〔是我意〕と書く。古くは〔是害〕とも書いた。"
  },
  {
   "title": "關寺小町",
@@ -1378,7 +1420,8 @@
   "frame_end": 241,
   "hangyo_file": "yo002.txt",
   "hangyo_title": "高砂",
-  "yomi": "たかさご"
+  "yomi": "たかさご",
+  "ishou": "古くは〔相生〕又は〔相生松〕といつた。(天文頃から〔高砂〕といつたやうである)"
  },
  {
   "title": "竹雪",
@@ -2021,7 +2064,8 @@
   "frame_end": 24,
   "hangyo_file": "yo093.txt",
   "hangyo_title": "松風",
-  "yomi": "まつかぜ"
+  "yomi": "まつかぜ",
+  "ishou": "古く〔松風村雨〕ともいつた。"
  },
  {
   "title": "松尾",
