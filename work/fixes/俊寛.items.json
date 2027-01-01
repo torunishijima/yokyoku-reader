@@ -1,0 +1,20 @@
+[
+ {
+  "page": 1423,
+  "dan": 1,
+  "band": "tsushaku",
+  "find": "序段舞臺は京都で",
+  "item": {"type": "heading", "text": "序段"},
+  "after": [{"type": "note", "text": "舞臺は京都で、前ワキ赦免使登場。"}],
+  "note": "場面の見出し「序段」が次の小字の説明文につながっていた。画像で確認"
+ },
+ {
+  "page": 1424,
+  "dan": 2,
+  "band": "tsushaku",
+  "find": "本段舞臺は薩摩",
+  "item": {"type": "heading", "text": "本段"},
+  "after": [{"type": "note", "text": "舞臺は薩摩の鬼界が島。"}],
+  "note": "場面の見出し「本段」が次の小字の説明文につながっていた。画像で確認"
+ }
+]
