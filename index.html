@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>謡曲リーダー</title>
+<title>謡曲リーダー｜能の詞章（謡曲）と現代語訳を全文で読む</title>
+<meta name="description" content="謡曲（能の詞章）の原文と現代語訳（通釈）を、段ごとに並べて全文読めるサイト。佐成謙太郎『謡曲大観』を底本に、高砂・井筒・道成寺・安宅など、確認の済んだ曲から順に公開しています。">
+<link rel="canonical" href="https://torunishijima.github.io/yokyoku-reader/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="謡曲リーダー">
+<meta property="og:title" content="謡曲リーダー｜能の詞章（謡曲）と現代語訳を全文で読む">
+<meta property="og:description" content="謡曲（能の詞章）の原文と現代語訳（通釈）を、段ごとに並べて全文読めるサイト。佐成謙太郎『謡曲大観』を底本に、高砂・井筒・道成寺・安宅など、確認の済んだ曲から順に公開しています。">
+<meta property="og:url" content="https://torunishijima.github.io/yokyoku-reader/">
+<meta property="og:image" content="https://torunishijima.github.io/yokyoku-reader/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +20,127 @@
   <a href="#/" class="brand">謡曲リーダー</a>
   <nav class="menu"><a href="#/about">凡例</a></nav>
 </header>
-<main id="app" aria-live="polite"></main>
+<main id="app" aria-live="polite">
+<!-- 曲の一覧（scripts/build_pages.py が書く。直接直さない） -->
+<ul class="list">
+<li><a href="kyoku/%E7%BF%81/"><div class="kyoku-title">翁</div><div class="kyoku-meta">別曲・(無季)</div></a></li>
+<li><a href="kyoku/%E9%B8%9A%E9%B5%A1%E5%B0%8F%E7%94%BA/"><div class="kyoku-title">鸚鵡小町</div><div class="kyoku-meta">三番目一段劇能・陽成天皇御宇(三月)</div></a></li>
+<li><a href="kyoku/%E9%98%BF%E6%BC%95/"><div class="kyoku-title">阿漕</div><div class="kyoku-meta">四番目複式夢幻能・秋(九月)</div></a></li>
+<li><a href="kyoku/%E8%98%86%E5%88%88/"><div class="kyoku-title">蘆刈</div><div class="kyoku-meta">四番目一段劇能・(三月)</div></a></li>
+<li><a href="kyoku/%E9%A3%9B%E9%B3%A5%E5%B7%9D/"><div class="kyoku-title">飛鳥川</div><div class="kyoku-meta">四番目一段劇能・五月</div></a></li>
+<li><a href="kyoku/%E5%AE%89%E5%AE%85/"><div class="kyoku-title">安宅</div><div class="kyoku-meta">四番目一段劇能・文治三年二月</div></a></li>
+<li><a href="kyoku/%E5%AE%89%E9%81%94%E5%8E%9F/"><div class="kyoku-title">安達原</div><div class="kyoku-meta">五番目二段劇能・秋(八月)</div></a></li>
+<li><a href="kyoku/%E6%95%A6%E7%9B%9B/"><div class="kyoku-title">敦盛</div><div class="kyoku-meta">二番目劇的夢幻能・鎌倉初期(八月)</div></a></li>
+<li><a href="kyoku/%E6%B7%A1%E8%B7%AF/"><div class="kyoku-title">淡路</div><div class="kyoku-meta">脇能複式夢幻能・春(三月)</div></a></li>
+<li><a href="kyoku/%E8%91%B5%E4%B8%8A/"><div class="kyoku-title">葵上</div><div class="kyoku-meta">四番目複式劇能・朱雀院御宇(假作)(無季)</div></a></li>
+<li><a href="kyoku/%E6%B5%B7%E5%A3%AB/"><div class="kyoku-title">海士</div><div class="kyoku-meta">五番目劇的夢幻能・奈良朝(二月)</div></a></li>
+<li><a href="kyoku/%E7%B6%BE%E9%BC%93/"><div class="kyoku-title">綾鼓</div><div class="kyoku-meta">四番目二段劇能・天智天皇御宇(八月)</div></a></li>
+<li><a href="kyoku/%E5%B5%90%E5%B1%B1/"><div class="kyoku-title">嵐山</div><div class="kyoku-meta">脇能複式夢幻能・春(三月)</div></a></li>
+<li><a href="kyoku/%E8%9F%BB%E9%80%9A/"><div class="kyoku-title">蟻通</div><div class="kyoku-meta">四番目一段劇能・平安盛期(四月)</div></a></li>
+<li><a href="kyoku/%E8%97%8D%E6%9F%93%E5%B7%9D/"><div class="kyoku-title">藍染川</div><div class="kyoku-meta">四・五番目夢幻的劇能・(無季)</div></a></li>
+<li><a href="kyoku/%E7%A2%87%E6%BD%9C/"><div class="kyoku-title">碇潜</div><div class="kyoku-meta">二番目複式夢幻能・(無季)</div></a></li>
+<li><a href="kyoku/%E7%94%9F%E7%94%B0%E6%95%A6%E7%9B%9B/"><div class="kyoku-title">生田敦盛</div><div class="kyoku-meta">二番目劇的夢幻能・鎌倉初期秋(七月)</div></a></li>
+<li><a href="kyoku/%E4%B8%80%E8%A7%92%E4%BB%99%E4%BA%BA/"><div class="kyoku-title">一角仙人</div><div class="kyoku-meta">五番目一段劇能・(九月)</div></a></li>
+<li><a href="kyoku/%E5%B2%A9%E8%88%B9/"><div class="kyoku-title">岩船</div><div class="kyoku-meta">祝言能(脇能)單式(複式)夢幻能・(九月)</div></a></li>
+<li><a href="kyoku/%E9%B5%9C%E9%A3%BC/"><div class="kyoku-title">鵜飼</div><div class="kyoku-meta">五番目夢幻的劇能・(五月)</div></a></li>
+<li><a href="kyoku/%E6%B5%AE%E8%88%9F/"><div class="kyoku-title">浮舟</div><div class="kyoku-meta">四番目複式夢幻能・(無季)</div></a></li>
+<li><a href="kyoku/%E9%9B%A8%E6%9C%88/"><div class="kyoku-title">雨月</div><div class="kyoku-meta">四番目夢幻的劇能・鎌倉初期中秋(八月)</div></a></li>
+<li><a href="kyoku/%E5%8F%B3%E8%BF%91/"><div class="kyoku-title">右近</div><div class="kyoku-meta">脇能複式夢幻能・春(三月)</div></a></li>
+<li><a href="kyoku/%E6%AD%8C%E5%8D%A0/"><div class="kyoku-title">歌占</div><div class="kyoku-meta">四・五番目一段劇能・四月</div></a></li>
+<li><a href="kyoku/%E5%86%85%E5%A4%96%E8%A9%A3/"><div class="kyoku-title">内外詣</div><div class="kyoku-meta">脇能二段劇能・(三月)</div></a></li>
+<li><a href="kyoku/%E5%96%84%E7%9F%A5%E9%B3%A5/"><div class="kyoku-title">善知鳥</div><div class="kyoku-meta">四番目劇的夢幻能・(四月)</div></a></li>
+<li><a href="kyoku/%E9%87%87%E5%A5%B3/"><div class="kyoku-title">采女</div><div class="kyoku-meta">三番目複式夢幻能・三月</div></a></li>
+<li><a href="kyoku/%E9%B5%9C%E7%A5%AD/"><div class="kyoku-title">鵜祭</div><div class="kyoku-meta">脇能複式夢幻能・十一月初午</div></a></li>
+<li><a href="kyoku/%E6%A2%85/"><div class="kyoku-title">梅</div><div class="kyoku-meta">三番目複式夢幻能・二月</div></a></li>
+<li><a href="kyoku/%E6%A2%85%E6%9E%9D/"><div class="kyoku-title">梅枝</div><div class="kyoku-meta">四番目複式夢幻能・(九月)</div></a></li>
+<li><a href="kyoku/%E9%B1%97%E5%BD%A2/"><div class="kyoku-title">鱗形</div><div class="kyoku-meta">脇能夢幻的劇能・鎌倉初期(無季)</div></a></li>
+<li><a href="kyoku/%E9%9B%B2%E6%9E%97%E9%99%A2/"><div class="kyoku-title">雲林院</div><div class="kyoku-meta">三・四番目複式夢幻能・(二月)</div></a></li>
+<li><a href="kyoku/%E6%B1%9F%E5%8F%A3/"><div class="kyoku-title">江口</div><div class="kyoku-meta">三番目複式夢幻能・(九月)</div></a></li>
+<li><a href="kyoku/%E6%B1%9F%E5%B3%B6/"><div class="kyoku-title">江島</div><div class="kyoku-meta">脇能複式夢幻能・欽明天皇御宇(無季)</div></a></li>
+<li><a href="kyoku/%E7%AE%99/"><div class="kyoku-title">箙</div><div class="kyoku-meta">二番目複式夢幻能・(二月)</div></a></li>
+<li><a href="kyoku/%E8%80%81%E6%9D%BE/"><div class="kyoku-title">老松</div><div class="kyoku-meta">脇能複式夢幻能・春(正月)</div></a></li>
+<li><a href="kyoku/%E5%A4%A7%E5%8E%9F%E5%BE%A1%E5%B9%B8/"><div class="kyoku-title">大原御幸</div><div class="kyoku-meta">三番目二段劇能・文治二年四月稱】喜多流では〔小原御幸〕と書く。</div></a></li>
+<li><a href="kyoku/%E5%A4%A7%E6%B1%9F%E5%B1%B1/"><div class="kyoku-title">大江山</div><div class="kyoku-meta">五番目二段劇能・平安初期秋(七月)</div></a></li>
+<li><a href="kyoku/%E5%A4%A7%E7%A4%BE/"><div class="kyoku-title">大社</div><div class="kyoku-meta">脇能複式夢幻能・十月</div></a></li>
+<li><a href="kyoku/%E9%A0%85%E7%BE%BD/"><div class="kyoku-title">項羽</div><div class="kyoku-meta">五番目複式夢幻能・秋(九月)</div></a></li>
+<li><a href="kyoku/%E9%AB%98%E9%87%8E%E7%89%A9%E7%8B%82/"><div class="kyoku-title">高野物狂</div><div class="kyoku-meta">四番目二段劇能・(無季)</div></a></li>
+<li><a href="kyoku/%E6%9D%9C%E8%8B%A5/"><div class="kyoku-title">杜若</div><div class="kyoku-meta">三番目單式夢幻能・(四月)</div></a></li>
+<li><a href="kyoku/%E6%99%AF%E6%B7%B8/"><div class="kyoku-title">景淸</div><div class="kyoku-meta">四番目一段劇能・鎌倉初期秋(無季)</div></a></li>
+<li><a href="kyoku/%E6%9F%8F%E5%B4%8E/"><div class="kyoku-title">柏崎</div><div class="kyoku-meta">四番目二段劇能・(十月)</div></a></li>
+<li><a href="kyoku/%E6%98%A5%E6%97%A5%E9%BE%8D%E7%A5%9E/"><div class="kyoku-title">春日龍神</div><div class="kyoku-meta">五番目劇的夢幻能・鎌倉初期(二月)</div></a></li>
+<li><a href="kyoku/%E5%90%88%E6%B5%A6/"><div class="kyoku-title">合浦</div><div class="kyoku-meta">五番目複式劇能・(無季)</div></a></li>
+<li><a href="kyoku/%E8%91%9B%E5%9F%8E/"><div class="kyoku-title">葛城</div><div class="kyoku-meta">三・四番目複式夢幻能・冬(十一月)</div></a></li>
+<li><a href="kyoku/%E9%90%B5%E8%BC%AA/"><div class="kyoku-title">鐵輪</div><div class="kyoku-meta">四番目二段劇能・(九月)</div></a></li>
+<li><a href="kyoku/%E5%85%BC%E5%B9%B3/"><div class="kyoku-title">兼平</div><div class="kyoku-meta">二番目複式夢幻能・(四月)</div></a></li>
+<li><a href="kyoku/%E8%B3%80%E8%8C%82/"><div class="kyoku-title">賀茂</div><div class="kyoku-meta">脇能複式夢幻能・六月中旬</div></a></li>
+<li><a href="kyoku/%E8%B3%80%E8%8C%82%E7%89%A9%E7%8B%82/"><div class="kyoku-title">賀茂物狂</div><div class="kyoku-meta">四番目一段劇能・四月中の酉日</div></a></li>
+<li><a href="kyoku/%E9%80%9A%E5%B0%8F%E7%94%BA/"><div class="kyoku-title">通小町</div><div class="kyoku-meta">四番目複式夢幻能・(九月)</div></a></li>
+<li><a href="kyoku/%E9%82%AF%E9%84%B2/"><div class="kyoku-title">邯鄲</div><div class="kyoku-meta">四番目一段劇能・(無季)</div></a></li>
+<li><a href="kyoku/%E5%92%B8%E9%99%BD%E5%AE%AE/"><div class="kyoku-title">咸陽宮</div><div class="kyoku-meta">四・五番目一段劇能・秦始皇の時(十月)</div></a></li>
+<li><a href="kyoku/%E8%8F%8A%E6%85%88%E7%AB%A5/"><div class="kyoku-title">菊慈童</div><div class="kyoku-meta">四番目一段劇能・魏文帝の時秋(九月)</div></a></li>
+<li><a href="kyoku/%E6%9C%A8%E6%9B%BE/"><div class="kyoku-title">木曾</div><div class="kyoku-meta">四番目一段劇能・壽永二年五月</div></a></li>
+<li><a href="kyoku/%E7%A0%A7/"><div class="kyoku-title">砧</div><div class="kyoku-meta">四番目夢幻的劇能・(九月)</div></a></li>
+<li><a href="kyoku/%E6%B7%B8%E7%B6%93/"><div class="kyoku-title">淸經</div><div class="kyoku-meta">二番目劇的夢幻能・壽永二年晩秋(九月)</div></a></li>
+<li><a href="kyoku/%E7%A5%87%E7%8E%8B/"><div class="kyoku-title">祇王</div><div class="kyoku-meta">三番目二段劇能・平家時代(三月)</div></a></li>
+<li><a href="kyoku/%E9%87%91%E6%9C%AD/"><div class="kyoku-title">金札</div><div class="kyoku-meta">祝言能(脇能)半能(複式夢幻能)・桓武天皇御宇(正月)</div></a></li>
+<li><a href="kyoku/%E8%8D%89%E8%96%99/"><div class="kyoku-title">草薙</div><div class="kyoku-meta">四番目複式夢幻能・一條天皇頃五月(四月)</div></a></li>
+<li><a href="kyoku/%E5%9C%8B%E6%A0%96/"><div class="kyoku-title">國栖</div><div class="kyoku-meta">五番目夢幻的劇能・弘文天皇御宇春(三月)</div></a></li>
+<li><a href="kyoku/%E6%A5%A0%E9%9C%B2/"><div class="kyoku-title">楠露</div><div class="kyoku-meta">四番目一段劇能・延元元年五月</div></a></li>
+<li><a href="kyoku/%E4%B9%9D%E4%B8%96%E6%88%B6/"><div class="kyoku-title">九世戶</div><div class="kyoku-meta">脇能複式夢幻能・六月中旬</div></a></li>
+<li><a href="kyoku/%E7%86%8A%E5%9D%82/"><div class="kyoku-title">熊坂</div><div class="kyoku-meta">五番目複式夢幻能・(九月)</div></a></li>
+<li><a href="kyoku/%E9%9E%8D%E9%A6%AC%E5%A4%A9%E7%8B%97/"><div class="kyoku-title">鞍馬天狗</div><div class="kyoku-meta">五番目複式劇能・平家時代春(三月)</div></a></li>
+<li><a href="kyoku/%E8%BB%8A%E5%83%A7/"><div class="kyoku-title">車僧</div><div class="kyoku-meta">五番目複式劇能・冬(十二月)</div></a></li>
+<li><a href="kyoku/%E5%90%B3%E6%9C%8D/"><div class="kyoku-title">吳服</div><div class="kyoku-meta">脇能複式夢幻能・(九月)</div></a></li>
+<li><a href="kyoku/%E7%9A%87%E5%B8%9D/"><div class="kyoku-title">皇帝</div><div class="kyoku-meta">五番目複式劇能・唐玄宗の代(三月)</div></a></li>
+<li><a href="kyoku/%E8%8A%B1%E6%9C%88/"><div class="kyoku-title">花月</div><div class="kyoku-meta">四番目一段劇能・春(二月)</div></a></li>
+<li><a href="kyoku/%E7%8F%BE%E5%9C%A8%E4%B8%83%E9%9D%A2/"><div class="kyoku-title">現在七面</div><div class="kyoku-meta">四・五番目複式劇能・鎌倉中期(無季)</div></a></li>
+<li><a href="kyoku/%E6%BA%90%E6%B0%8F%E4%BE%9B%E9%A4%8A/"><div class="kyoku-title">源氏供養</div><div class="kyoku-meta">三番目複式夢幻能・鎌倉初期春(三月)</div></a></li>
+<li><a href="kyoku/%E7%B5%83%E4%B8%8A/"><div class="kyoku-title">絃上</div><div class="kyoku-meta">五番目劇的夢幻能・鎌倉初期(八月)</div></a></li>
+<li><a href="kyoku/%E6%BA%90%E5%A4%AA%E5%A4%AB/"><div class="kyoku-title">源太夫</div><div class="kyoku-meta">脇能複式夢幻能・(六月)</div></a></li>
+<li><a href="kyoku/%E5%85%83%E6%9C%8D%E6%9B%BE%E6%88%91/"><div class="kyoku-title">元服曾我</div><div class="kyoku-meta">四番目二段劇能・建久元年九月</div></a></li>
+<li><a href="kyoku/%E5%B0%8F%E7%9D%A3/"><div class="kyoku-title">小督</div><div class="kyoku-meta">四番目二段劇能・高倉天皇御宇八月十五夜</div></a></li>
+<li><a href="kyoku/%E5%B0%8F%E9%8D%9B%E5%86%B6/"><div class="kyoku-title">小鍛冶</div><div class="kyoku-meta">五番目二段劇能・一條天皇御宇(十一月)</div></a></li>
+<li><a href="kyoku/%E5%B0%8F%E8%A2%96%E6%9B%BE%E6%88%91/"><div class="kyoku-title">小袖曾我</div><div class="kyoku-meta">四番目一段劇能・建久四年五月</div></a></li>
+<li><a href="kyoku/%E8%83%A1%E8%9D%B6/"><div class="kyoku-title">胡蝶</div><div class="kyoku-meta">三番目複式夢幻能・春(二月)</div></a></li>
+<li><a href="kyoku/%E6%88%80%E9%87%8D%E8%8D%B7/"><div class="kyoku-title">戀重荷</div><div class="kyoku-meta">四番目複式劇能・白河院御宇(九月)</div></a></li>
+<li><a href="kyoku/%E8%A5%BF%E8%A1%8C%E6%AB%BB/"><div class="kyoku-title">西行櫻</div><div class="kyoku-meta">三・四番目劇的夢幻能・鎌倉初期春(三月)</div></a></li>
+<li><a href="kyoku/%E8%8D%89%E5%AD%90%E6%B4%97%E5%B0%8F%E7%94%BA/"><div class="kyoku-title">草子洗小町</div><div class="kyoku-meta">三番目二段劇能・平安朝初期四月中旬</div></a></li>
+<li><a href="kyoku/%E9%80%86%E7%9F%9B/"><div class="kyoku-title">逆矛</div><div class="kyoku-meta">脇能複式夢幻能・九月下旬</div></a></li>
+<li><a href="kyoku/%E9%B7%BA/"><div class="kyoku-title">鷺</div><div class="kyoku-meta">四番目一段劇能・醍醐天皇御宇夏(六月)</div></a></li>
+<li><a href="kyoku/%E6%AB%BB%E5%B7%9D/"><div class="kyoku-title">櫻川</div><div class="kyoku-meta">四番目二段劇能・春(三月)</div></a></li>
+<li><a href="kyoku/%E5%AF%A6%E7%9B%9B/"><div class="kyoku-title">實盛</div><div class="kyoku-meta">二番目複式夢幻能・室町初期(八月)</div></a></li>
+<li><a href="kyoku/%E4%BD%90%E4%BF%9D%E5%B1%B1/"><div class="kyoku-title">佐保山</div><div class="kyoku-meta">脇能複式夢幻能・平安末期二月初申の日</div></a></li>
+<li><a href="kyoku/%E4%B8%89%E7%AC%91/"><div class="kyoku-title">三笑</div><div class="kyoku-meta">四番目一段劇能・晋・宋の頃(十一月)</div></a></li>
+<li><a href="kyoku/%E5%BF%97%E8%B3%80/"><div class="kyoku-title">志賀</div><div class="kyoku-meta">脇能複式夢幻能・春(三月)</div></a></li>
+<li><a href="kyoku/%E4%B8%83%E9%A8%8E%E8%90%BD/"><div class="kyoku-title">七騎落</div><div class="kyoku-meta">四番目二段劇能・治承四年八月</div></a></li>
+<li><a href="kyoku/%E8%87%AA%E7%84%B6%E5%B1%85%E5%A3%AB/"><div class="kyoku-title">自然居士</div><div class="kyoku-meta">四番目一段劇能・鎌倉時代(無季)</div></a></li>
+<li><a href="kyoku/%E7%8C%A9%E3%80%85/"><div class="kyoku-title">猩々</div><div class="kyoku-meta">五番目祝言能一段劇能・(九月)</div></a></li>
+<li><a href="kyoku/%E6%AD%A3%E5%B0%8A/"><div class="kyoku-title">正尊</div><div class="kyoku-meta">四・五番目二段劇能・文治元年九月</div></a></li>
+<li><a href="kyoku/%E7%9F%B3%E6%A9%8B/"><div class="kyoku-title">石橋</div><div class="kyoku-meta">五番目複式夢幻能・平安盛期(四月)</div></a></li>
+<li><a href="kyoku/%E8%88%8D%E5%88%A9/"><div class="kyoku-title">舍利</div><div class="kyoku-meta">五番目複式劇能・(無季)</div></a></li>
+<li><a href="kyoku/%E6%98%A5%E6%A6%AE/"><div class="kyoku-title">春榮</div><div class="kyoku-meta">四番目一段劇能・(八月)</div></a></li>
+<li><a href="kyoku/%E4%BF%8A%E5%AF%9B/"><div class="kyoku-title">俊寛</div><div class="kyoku-meta">四番目一段劇能・治承二年九月</div></a></li>
+<li><a href="kyoku/%E4%BF%8A%E6%88%90%E5%BF%A0%E5%BA%A6/"><div class="kyoku-title">俊成忠度</div><div class="kyoku-meta">二番目劇的夢幻能・壽永三年(三月)</div></a></li>
+<li><a href="kyoku/%E9%90%98%E9%A6%97/"><div class="kyoku-title">鐘馗</div><div class="kyoku-meta">五番目複式夢幻能・(九月)</div></a></li>
+<li><a href="kyoku/%E7%99%BD%E9%AB%AD/"><div class="kyoku-title">白髭</div><div class="kyoku-meta">脇能複式夢幻能・春(三月)</div></a></li>
+<li><a href="kyoku/%E4%BB%A3%E4%B8%BB/"><div class="kyoku-title">代主</div><div class="kyoku-meta">脇能複式夢幻能・四月</div></a></li>
+<li><a href="kyoku/%E9%A0%88%E7%A3%A8%E6%BA%90%E6%B0%8F/"><div class="kyoku-title">須磨源氏</div><div class="kyoku-meta">五番目複式夢幻能・三月</div></a></li>
+<li><a href="kyoku/%E5%A2%A8%E6%9F%93%E6%AB%BB/"><div class="kyoku-title">墨染櫻</div><div class="kyoku-meta">三番目複式夢幻能・文德天皇御宇三月</div></a></li>
+<li><a href="kyoku/%E9%9A%85%E7%94%B0%E5%B7%9D/"><div class="kyoku-title">隅田川</div><div class="kyoku-meta">四番目一段劇能・三月十五日</div></a></li>
+<li><a href="kyoku/%E4%BD%8F%E5%90%89%E8%A9%A3/"><div class="kyoku-title">住吉詣</div><div class="kyoku-meta">三・四番目一段劇能・九月</div></a></li>
+<li><a href="kyoku/%E8%AA%93%E9%A1%98%E5%AF%BA/"><div class="kyoku-title">誓願寺</div><div class="kyoku-meta">三番目劇的夢幻能・鎌倉中期(三月)</div></a></li>
+<li><a href="kyoku/%E8%A5%BF%E7%8E%8B%E6%AF%8D/"><div class="kyoku-title">西王母</div><div class="kyoku-meta">脇能複式劇能・(三月)</div></a></li>
+<li><a href="kyoku/%E6%98%AD%E5%90%9B/"><div class="kyoku-title">昭君</div><div class="kyoku-meta">五番目夢幻的劇能・前漢(三月又は十月)</div></a></li>
+<li><a href="kyoku/%E5%96%84%E7%95%8C/"><div class="kyoku-title">善界</div><div class="kyoku-meta">五番目複式劇能・(無季)</div></a></li>
+<li><a href="kyoku/%E9%81%93%E6%88%90%E5%AF%BA/"><div class="kyoku-title">道成寺</div><div class="kyoku-meta">四番目複式劇能・(三月)</div></a></li>
+<li><a href="kyoku/%E9%AB%98%E7%A0%82/"><div class="kyoku-title">高砂</div><div class="kyoku-meta">脇能複式夢幻能・春(正月)</div></a></li>
+<li><a href="kyoku/%E7%BE%BD%E8%A1%A3/"><div class="kyoku-title">羽衣</div><div class="kyoku-meta">三番目一段劇能・春(三月)</div></a></li>
+<li><a href="kyoku/%E8%88%B9%E8%BE%A8%E6%85%B6/"><div class="kyoku-title">船辨慶</div><div class="kyoku-meta">五番目二段劇能・文治元年(十一月)</div></a></li>
+<li><a href="kyoku/%E6%9D%BE%E9%A2%A8/"><div class="kyoku-title">松風</div><div class="kyoku-meta">三番目單式夢幻能・秋(九月)</div></a></li>
+<li><a href="kyoku/%E4%BA%95%E7%AD%92/"><div class="kyoku-title">井筒</div><div class="kyoku-meta">三番目複式夢幻能・秋(九月)</div></a></li>
+</ul>
+<!-- /曲の一覧 -->
+</main>
 <footer class="site">
   <p>本文・通釈：佐成謙太郎『謡曲大観』（明治書院 1930–31、パブリックドメイン）／画像 <a href="https://dl.ndl.go.jp/pid/1884285" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a></p>
   <p>文字起こし：<a href="https://github.com/ndl-lab/ndlocr-lite" target="_blank" rel="noopener">NDLOCR-Lite</a>（国立国会図書館、CC BY 4.0）／<a href="#/about">凡例</a></p>

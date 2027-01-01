@@ -95,6 +95,7 @@ ul.list a:hover { border-color: var(--accent); }
 .source { font-size: .82rem; color: var(--muted); margin-top: 24px; padding-top: 12px; }
 .source p { margin: 0 0 .5em; }
 h1.kyoku { font-family: var(--serif); font-size: 2rem; margin: 4px 0 8px; letter-spacing: .1em; }
+h1.kyoku .yomi { font-family: var(--sans); font-size: .9rem; font-weight: normal; color: var(--muted); letter-spacing: .05em; margin-left: .8em; }
 dl.meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: .9rem; margin: 0 0 12px; }
 dl.meta dt { color: var(--muted); }
 dl.meta dd { margin: 0; }
