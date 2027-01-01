@@ -57,7 +57,7 @@ async function renderList() {
 
   app.innerHTML = `
     <div class="controls">
-      <input type="search" id="q" placeholder="曲名・読みで検索（例：清経、きよつね）" value="${esc(listState.q)}" aria-label="曲名で検索">
+      <input type="search" id="q" placeholder="曲名・読み・別名で検索（例：清経、きよつね、黒塚）" value="${esc(listState.q)}" aria-label="曲名で検索">
       ${groups.length > 1 ? `<div class="tabs" role="group" aria-label="能柄">
         ${["", ...groups].map(g => `<button data-g="${esc(g)}" aria-pressed="${listState.nougara === g}">${esc(g || "すべて")}</button>`).join("")}
       </div>` : ""}
@@ -71,7 +71,7 @@ async function renderList() {
   function update() {
     const q = norm(listState.q.trim());
     const rows = all.filter(r =>
-      (!q || norm(r.title).includes(q) || norm(r.yomi).includes(q)) &&
+      (!q || norm(r.title).includes(q) || norm(r.yomi).includes(q) || r.alt.some(a => norm(a).includes(q))) &&
       (!listState.nougara || nougaraGroup(r.nougara) === listState.nougara));
     countEl.textContent = `${rows.length}曲を表示（本文の確認が済んだ${all.length}曲を収録。謡曲大観の全282曲から順次追加）`;
     listEl.innerHTML = rows.length ? rows.map(r => `

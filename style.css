@@ -157,3 +157,10 @@ article.doc code { font-size: .85em; background: var(--surface); padding: 0 4px;
 article.doc table { border-collapse: collapse; font-size: .88rem; }
 article.doc th, article.doc td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }
 article.doc th { background: var(--surface); }
+
+/* 曲ページの下の、同じ能柄の曲へのリンク */
+.related { margin: 24px 0 8px; }
+.related h2 { font-size: .8rem; color: var(--muted); font-weight: normal; margin: 0 0 6px; }
+.related ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.related a { font-family: var(--serif); text-decoration: none; }
+.related a:hover { text-decoration: underline; }
