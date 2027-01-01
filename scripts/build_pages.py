@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """曲ごとの静的ページ kyoku/<曲名>/index.html を、data/yokyoku/kyoku/ の曲データから作る。
-詞章・通釈・梗概を最初から HTML に入れるので、検索エンジンが曲ごとに読める。表示の形は app.js の renderKyoku と同じ。
-ページは直接直さず、曲データを直して（build_kyoku.py）作り直す。
-使い方: build_pages.py [--site https://…/] [曲名 ...]（曲名を省くと index.json の全曲。
-  --site は公開先の URL。付けると canonical と og:url を入れる）"""
-import html, json, re, sys
+詞章・通釈・梗概を最初から HTML に入れるので、検索エンジンが曲ごとに読める。
+あわせて、トップページ（index.html）の曲の一覧と、sitemap.xml を書き換える。
+ページは直接直さず、曲データを直して（build_kyoku.py）作り直す。build_index.py を動かすと、続けてこれも動く。
+使い方: build_pages.py（引数なし。全曲を作り直し、index.json にない曲のページは除く）"""
+import html, json, re
 from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 YK = ROOT / 'data/yokyoku'
+SITE = 'https://torunishijima.github.io/yokyoku-reader/'   # 公開先。住所が変わったら、ここと index.html を直す
 ns = {}   # 旧字→新字の表は collate.py のものを使う
 exec('\n'.join(l for l in (ROOT / 'scripts/collate.py').read_text(encoding='utf-8').split('\n') if l.startswith(('OLD', 'NEW'))), ns)
 TR = str.maketrans(ns['OLD'], ns['NEW'])
@@ -19,7 +20,7 @@ def ndl(k, page): return f"{k['ndl_url']}/1/{k['frame_base'] + page // 2}"
 def ext(url, text): return f'<a href="{esc(url)}" target="_blank" rel="noopener">{text}</a>'
 
 def role_key(r):
-    """色分け用の役（app.js の roleKey と同じ）"""
+    """色分け用の役。区分は scripts/role_check.py と同じ"""
     if not r: return ''
     for pat, key in ((r'・', '同吟'), (r'ワキ[ヅツ]レ', 'ワキツレ'), (r'ワキ', 'ワキ'), (r'[ツヅ]レ|トモ', 'ツレ'), (r'[シジ]テ', 'シテ'),
                      (r'^地$', '地'), (r'^[前後]?子', '子方'), (r'狂言|アイ|オモ|アド|アト|[強强]力|太刀', 'アイ')):
@@ -64,19 +65,25 @@ def dan(d, k):
 BACK = '<a href="../../" class="back">← 曲の一覧に戻る</a>'
 FOOT = re.search(r'<footer class="site">.*?</footer>', (ROOT / 'index.html').read_text(encoding='utf-8'), re.S)[0].replace('"#/', '"../../#/')
 
-def page(k, yomi, site):
+def song_url(t): return f'{SITE}kyoku/{quote(t)}/'
+
+def page(k, yomi):
     t = k['title']; new = t.translate(TR)
     names = '・'.join(x for x in (new if new != t else '', yomi) if x)   # 新字と読みでも見つかるように
     title = f'{t}{f"（{names}）" if names else ""} 謡曲の詞章と現代語訳｜謡曲リーダー'
     desc = f'能「{new}」{f"（{yomi}）" if yomi else ""}の詞章（謡の本文）と通釈（現代語訳）を、段ごとに並べて読めます。' + (k.get('info', {}).get('梗概') or '')
     desc = desc if len(desc) <= 120 else desc[:119] + '…'
-    url = f'{site}kyoku/{quote(t)}/' if site else ''
-    head = '\n'.join(x for x in (
-        f'<title>{esc(title)}</title>', f'<meta name="description" content="{esc(desc)}">',
-        f'<link rel="canonical" href="{url}">' if url else '',
-        '<meta property="og:type" content="article">', '<meta property="og:site_name" content="謡曲リーダー">',
-        f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',
-        f'<meta property="og:url" content="{url}">' if url else '', '<meta name="twitter:card" content="summary">') if x)
+    url = song_url(t)
+    head = f'''<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="謡曲リーダー">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}ogp.png">
+<meta name="twitter:card" content="summary_large_image">'''
     return f'''<!doctype html>
 <html lang="ja">
 <!-- scripts/build_pages.py が作るページ。直接直さない -->
@@ -117,13 +124,27 @@ def page(k, yomi, site):
 </html>
 '''
 
-if __name__ == '__main__':
-    args = sys.argv[1:]; site = ''
-    if args[:1] == ['--site']: site = args[1].rstrip('/') + '/'; args = args[2:]
-    idx = {r['title']: r['yomi'] for r in json.loads((YK / 'index.json').read_text(encoding='utf-8'))}
-    for t in args or idx:
-        k = json.loads((YK / 'kyoku' / f'{t}.json').read_text(encoding='utf-8'))
-        out = ROOT / 'kyoku' / t / 'index.html'
+def main():
+    idx = json.loads((YK / 'index.json').read_text(encoding='utf-8'))
+    for r in idx:
+        k = json.loads((YK / 'kyoku' / f"{r['title']}.json").read_text(encoding='utf-8'))
+        out = ROOT / 'kyoku' / r['title'] / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(k, idx[t], site), encoding='utf-8')
-    print(f'kyoku/: {len(args or idx)}曲のページを作った')
+        out.write_text(page(k, r['yomi']), encoding='utf-8')
+    titles = {r['title'] for r in idx}
+    for f in (ROOT / 'kyoku').glob('*/index.html'):   # 一覧から外れた曲のページ
+        if f.parent.name not in titles: f.unlink(); f.parent.rmdir()
+    # トップページの一覧（app.js が検索のできる一覧に差し替えるまでの中身。検索エンジンはここから曲ページへ進む）
+    items = '\n'.join(f'<li><a href="kyoku/{quote(r["title"])}/"><div class="kyoku-title">{esc(r["title"])}</div>'
+                      f'<div class="kyoku-meta">{esc("・".join(x for x in (r["nougara"], r["toki"]) if x) or r["volume"])}</div></a></li>' for r in idx)
+    top = ROOT / 'index.html'
+    s, n = re.subn(r'(<!-- 曲の一覧.*?-->\n).*?(<!-- /曲の一覧 -->)', lambda m: f'{m[1]}<ul class="list">\n{items}\n</ul>\n{m[2]}', top.read_text(encoding='utf-8'), flags=re.S)
+    assert n == 1, 'index.html に一覧の印がない'
+    top.write_text(s, encoding='utf-8')
+    urls = [SITE] + [song_url(r['title']) for r in idx]
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
+    print(f'kyoku/: {len(idx)}曲のページ、index.html の一覧、sitemap.xml を作った')
+
+if __name__ == '__main__':
+    main()

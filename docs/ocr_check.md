@@ -138,7 +138,7 @@
    - 要確認が 0 になるまで 4・5 をくり返す。
 6. 検索用の読み仮名を `data/yokyoku/taikan_toc.json` のその曲に `"yomi": "たかさご"` の形で足す（現代仮名遣いのひらがな。大観の解説頁の曲名には小さなルビがあるが OCR には出ないので、迷うときは原本のルビも見る）。
    `python3 scripts/fetch_yomi.py <曲名>` で国立国会図書館サーチの謡本の書名の読みを集め（1 曲 1〜2 分）、`work/yomi_ndl.json` の多数決の読みと合っているか確かめる。国立国会図書館は「づ・ぢ」を「ず・じ」と書くので、そこは違ってよい。
-7. 一覧を作り直す: `python3 scripts/build_index.py`（読みのない曲があると知らせる）
+7. 一覧を作り直す: `python3 scripts/build_index.py`（読みのない曲があると知らせる。続けて `build_pages.py` が曲ごとのページ `kyoku/<曲名>/index.html`・トップページの一覧・`sitemap.xml` も作り直す。曲データを直したら必ず動かす）
 8. 曲情報・通釈を確かめる（次の節）。梗概の全文照合が済むまで公開しない。
 
 ## 曲情報・通釈の確認（2026-11-10 追加。公開の標準手順）
@@ -246,7 +246,8 @@
 | `scripts/make_checks.py` | 要確認（check）の箇所を画像から切り出してシートにする |
 | `scripts/build_kyoku.py` | 訂正を当てて、サイト用の曲データ（`data/yokyoku/kyoku/`）を作る |
 | `scripts/role_check.py` | 役名を半魚文庫と照合し、要確認の箇所をシートにする |
-| `scripts/build_index.py` | 一覧データを作る |
+| `scripts/build_index.py` | 一覧データを作る（続けて `build_pages.py` を動かす） |
+| `scripts/build_pages.py` | 曲ごとのページ・トップページの一覧・サイトマップを作る |
 | `scripts/fetch_yomi.py` | 曲名の読みを国立国会図書館サーチから集める |
 | `scripts/ndl_image.py` | 国立国会図書館デジタルコレクションから大観の頁の画像を取る（範囲を絞って拡大できる） |
 | `scripts/info_check.py` | 梗概・人物・通釈の話し手名の誤りの疑いを拾う（同じ曲のほかの所との食い違い） |

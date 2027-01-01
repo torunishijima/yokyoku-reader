@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """曲の一覧データ data/yokyoku/index.json を、data/yokyoku/kyoku/ にある曲データから作る。
-曲順は謡曲大観の目次順。曲データを作り直したら（build_kyoku.py）、このスクリプトも実行し直す。"""
+曲順は謡曲大観の目次順。曲データを作り直したら（build_kyoku.py）、このスクリプトも実行し直す。
+続けて曲ごとのページ（build_pages.py）も作り直す。"""
 import json
 from pathlib import Path
 
@@ -32,3 +33,6 @@ if missing:
 out = YK / "index.json"
 out.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(f"{out.relative_to(ROOT)}: {len(index)}曲（大観の目次 {len(toc)}曲中）")
+
+import build_pages   # 曲ごとのページ・トップページの一覧・サイトマップ
+build_pages.main()

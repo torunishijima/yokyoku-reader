@@ -2,10 +2,14 @@
 
 const DATA = "data/yokyoku/";
 const app = document.getElementById("app");
+const TOP_TITLE = document.title;
 
 let index = null;
 const cache = new Map();
+// 曲のページから一覧へ戻ったとき、検索語と能柄の選択を保つ（タブを閉じるまで）
 const listState = { q: "", nougara: "" };
+try { Object.assign(listState, JSON.parse(sessionStorage.getItem("list") || "{}")); } catch { /* 保存が使えない環境 */ }
+function saveList() { try { sessionStorage.setItem("list", JSON.stringify(listState)); } catch { /* 同上 */ } }
 
 /* ---------- 共通 ---------- */
 
@@ -44,29 +48,10 @@ function nougaraGroup(s) {
   return g || (s ? "その他" : "");
 }
 
-// 色分け用の役（表示は底本の役名のまま）
-function roleKey(role) {
-  if (!role) return "";
-  if (role.includes("・")) return "同吟";
-  if (/ワキ[ヅツ]レ/.test(role)) return "ワキツレ";
-  if (/ワキ/.test(role)) return "ワキ";
-  if (/[ツヅ]レ|トモ/.test(role)) return "ツレ";   // シテヅレ・後ヅレも
-  if (/[シジ]テ/.test(role)) return "シテ";
-  if (role === "地") return "地";
-  if (/^[前後]?子/.test(role)) return "子方";
-  if (/狂言|アイ|オモ|アド|アト|[強强]力|太刀/.test(role)) return "アイ";   // scripts/role_check.py と同じ区分
-  return "その他";
-}
-
-function ndlLink(k, page) {
-  return `${k.ndl_url}/1/${k.frame_base + Math.floor(page / 2)}`;
-}
-
 /* ---------- 一覧画面 ---------- */
 
 async function renderList() {
-  app.innerHTML = `<p class="loading">読み込み中…</p>`;
-  const all = await loadIndex();
+  const all = await loadIndex();   // 読み込むまでは index.html に書いてある一覧を出しておく
   const groups = [...new Set(all.map(r => nougaraGroup(r.nougara)).filter(Boolean))]
     .sort((a, b) => GROUPS.indexOf(a) - GROUPS.indexOf(b));
 
@@ -90,105 +75,22 @@ async function renderList() {
       (!listState.nougara || nougaraGroup(r.nougara) === listState.nougara));
     countEl.textContent = `${rows.length}曲を表示（本文の確認が済んだ${all.length}曲を収録。謡曲大観の全282曲から順次追加）`;
     listEl.innerHTML = rows.length ? rows.map(r => `
-      <li><a href="#/kyoku/${encodeURIComponent(r.title)}">
+      <li><a href="kyoku/${encodeURIComponent(r.title)}/">
         <div class="kyoku-title">${esc(r.title)}</div>
         <div class="kyoku-meta">${esc([r.nougara, r.toki].filter(Boolean).join("・") || r.volume)}</div>
       </a></li>`).join("") : `<li class="empty">該当する曲はありません。</li>`;
   }
 
-  document.getElementById("q").addEventListener("input", e => { listState.q = e.target.value; update(); });
+  document.getElementById("q").addEventListener("input", e => { listState.q = e.target.value; saveList(); update(); });
   app.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => {
-    listState.nougara = b.dataset.g;
+    listState.nougara = b.dataset.g; saveList();
     app.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b));
     update();
   }));
   update();
 }
 
-/* ---------- 詳細画面 ---------- */
-
 const BACK = `<a href="#/" class="back">← 曲の一覧に戻る</a>`;
-
-function infoBlock(k) {
-  const i = k.info || {};
-  const rows = [["能柄", i.能柄], ["人物", i.人物], ["所", i.所], ["時", i.時], ["流派", i.流派]].filter(([, v]) => v);
-  // 曲情報・梗概は解説の頁（曲の最初の頁とその次）の OCR から。梗概は原本と照合した曲だけ「照合済み」。原本の画像で確かめられるようにする
-  const src = `<p class="meta-src"><a href="${esc(ndlLink(k, k.start_page))}" target="_blank" rel="noopener">解説の原本 ${k.start_page}頁 ↗</a></p>`;
-  return `
-    <dl class="meta">${rows.map(([t, v]) => `<dt>${t}</dt><dd>${esc(v).replace(/\n/g, "<br>")}</dd>`).join("")}</dl>
-    ${i.梗概 ? `<div class="summary"><h2>梗概${k.check?.summary === "確認済み" ? "（原本と照合済み）" : "（未検証）"}</h2><p>${esc(i.梗概)}</p></div>` : ""}
-    ${src}`;
-}
-
-// 本文中の（ト書き）を小さく
-function dirs(s) {
-  return esc(s).replace(/([(（〔][^)）〕]*[)）〕])/g, `<span class="dir">$1</span>`);
-}
-
-function honbunHTML(it, k) {
-  if (it.type === "note") return `<p class="note">${esc(it.text)}</p>`;
-  if (it.type === "heading") return `<p class="note">${esc(it.text)}</p>`;
-  if (it.type === "ai") {
-    const [a, b] = it.pages;
-    const link = `<a href="${esc(ndlLink(k, a))}" target="_blank" rel="noopener">原本 ${a}${b !== a ? "–" + b : ""}頁 ↗</a>`;
-    const name = it.label === "序" ? "序" : "間狂言";
-    if (!it.items?.length) return `<p class="ai-head">${name}（このサイトには未収録。${link}）</p>`;
-    return `<div class="ai"><p class="ai-head"><span>${name}</span>${link}</p>${it.items.map(x => honbunHTML(x, k)).join("")}</div>`;
-  }
-  const label = [it.role, it.shodan].filter(Boolean).join(" ");
-  return `<p class="u" data-role="${esc(roleKey(it.role || it.role_cont))}">${label ? `<span class="sp">${esc(label)}</span>` : ""}${it.paren ? `<span class="dir">${esc(it.paren)}</span>` : ""}${dirs(it.text)}</p>`;
-}
-
-function tsuHTML(it) {
-  if (it.type === "speech") return `<div class="t"><span class="sp">${esc(it.speaker)}</span>「${esc(it.text)}」</div>`;
-  if (it.type === "gloss") return `<div class="t gloss">${esc(it.text.replace(/^[(（]|[)）]$/g, ""))}</div>`;
-  return `<div class="t ${esc(it.type)}">${esc(it.text)}</div>`;
-}
-
-async function renderKyoku(title) {
-  app.innerHTML = `<p class="loading">読み込み中…</p>`;
-  const all = await loadIndex();
-  if (!all.find(x => x.title === title)) { app.innerHTML = `<p class="empty">曲が見つかりません。<a href="#/">一覧へ戻る</a></p>`; return; }
-  const k = JSON.parse(await fetchText(DATA + "kyoku/" + encodeURIComponent(title) + ".json"));
-  document.title = `${k.title}｜謡曲リーダー`;
-
-  app.innerHTML = `${BACK}
-    <h1 class="kyoku">${esc(k.title)}</h1>
-    ${infoBlock(k)}
-    <div class="toolbar">
-      <div class="row">
-        <div class="tabs" role="group" aria-label="表示">
-          <button data-view="both" aria-pressed="true">本文と通釈</button>
-          <button data-view="gen" aria-pressed="false">本文のみ</button>
-          <button data-view="tsu" aria-pressed="false">通釈のみ</button>
-        </div>
-      </div>
-    </div>
-    <div id="body" data-view="both">
-      ${k.dan.map(d => `
-        <section class="dan" id="dan${d.no ?? "ai"}">
-          <div class="dan-head"><h2>【${esc(d.label)}】</h2><a href="${esc(ndlLink(k, d.page))}" target="_blank" rel="noopener">原本 ${d.page}頁 ↗</a></div>
-          <div class="cols">
-            <div class="col-gen"><div class="col-label">本文</div>${d.honbun.map(it => honbunHTML(it, k)).join("")}</div>
-            <div class="col-tsu"><div class="col-label">通釈</div>${d.tsushaku.length ? d.tsushaku.map(tsuHTML).join("") : d.ai ? "" : `<p class="note">（大観に通釈なし）</p>`}</div>
-          </div>
-        </section>`).join("")}
-    </div>
-    <div class="source">
-      <p>本文と通釈は、佐成謙太郎『謡曲大観』${esc(k.volume)}（明治書院 1930–31）${k.pages[0]}–${k.pages[1]}頁の印刷面を、OCR（NDLOCR-Lite）で文字に起こしたものです。
-        本文（謡の詞章）は、別の版と照らし合わせて食い違った箇所を原本の画像で確かめました。ト書き・通釈・曲情報・間狂言は OCR のまま（梗概は「照合済み」と示した曲だけ原本と照合）で、誤りが残っている可能性があります。
-        各段や曲情報の下の「原本」から<a href="${esc(k.ndl_url)}" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>の画像で確かめられます。話者の色分けは役名からの推定です。</p>
-      <p><a href="#/about">凡例</a></p>
-    </div>
-    ${BACK}`;
-
-  const bodyEl = document.getElementById("body");
-  app.querySelectorAll("button[data-view]").forEach(b => b.addEventListener("click", () => {
-    bodyEl.dataset.view = b.dataset.view;
-    app.querySelectorAll("button[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  }));
-  window.scrollTo(0, 0);
-}
 
 /* ---------- 説明ページ（docs/taikan_ocr.md を表示） ---------- */
 
@@ -245,9 +147,13 @@ async function renderAbout() {
 async function route() {
   const m = location.hash.match(/^#\/kyoku\/(.+)$/);
   try {
-    if (m) await renderKyoku(decodeURIComponent(m[1]));
+    if (m) {   // 以前の曲の住所（#/kyoku/曲名）は、曲ごとのページへ移す
+      const title = decodeURIComponent(m[1]);
+      if ((await loadIndex()).some(x => x.title === title)) { location.replace(`kyoku/${encodeURIComponent(title)}/`); return; }
+      app.innerHTML = `<p class="empty">曲が見つかりません。<a href="#/">一覧へ戻る</a></p>`;
+    }
     else if (location.hash === "#/about") await renderAbout();
-    else { document.title = "謡曲リーダー"; await renderList(); }
+    else { document.title = TOP_TITLE; await renderList(); }
   } catch (e) {
     app.innerHTML = `<p class="notice">${esc(e.message)}${location.protocol === "file:" ? "<br>ファイルを直接開いた場合は読み込めません。README の手順でローカルサーバーを起動してください。" : ""}</p>`;
   }
